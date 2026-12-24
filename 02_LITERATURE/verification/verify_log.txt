@@ -1,0 +1,29 @@
+('ronneberger2015unet', 'VERIFIED', 'Crossref') U-Net: Convolutional Networks for Biomedical Image Segmentation
+('oktay2018attention', 'VERIFIED', 'OpenAlex (venue per proceedings record)') Attention U-Net: Learning Where to Look for the Pancreas
+('zhang2018resunet', 'VERIFIED', 'Crossref') Road Extraction by Deep Residual U-Net
+('he2016resnet', 'VERIFIED', 'Crossref') Deep Residual Learning for Image Recognition
+('alom2019r2unet', 'VERIFIED', 'Crossref') Recurrent residual U-Net for medical image segmentation
+('gutman2016isic', 'VERIFIED', 'OpenAlex (venue per proceedings record)') Skin Lesion Analysis toward Melanoma Detection: A Challenge at the Int
+('codella2018isic', 'VERIFIED', 'Crossref') Skin lesion analysis toward melanoma detection: A challenge at the 201
+('milletari2016vnet', 'VERIFIED', 'Crossref') V-Net: Fully Convolutional Neural Networks for Volumetric Medical Imag
+('lin2017focal', 'VERIFIED', 'Crossref') Focal Loss for Dense Object Detection
+('maierhein2024metrics', 'VERIFIED', 'Crossref') Metrics reloaded: recommendations for image analysis validation
+('taha2015metrics', 'VERIFIED', 'Crossref') Metrics for evaluating 3D medical image segmentation: analysis, select
+('isensee2021nnunet', 'VERIFIED', 'Crossref') nnU-Net: a self-configuring method for deep learning-based biomedical 
+('mirikharaji2023survey', 'VERIFIED', 'Crossref') A survey on deep learning for skin lesion segmentation
+('yuan2017jaccard', 'VERIFIED', 'Crossref') Automatic Skin Lesion Segmentation Using Deep Fully Convolutional Netw
+('bevcevic2024skincolor', 'VERIFIED', 'Crossref') Understanding skin color bias in deep learning-based skin lesion segme
+('varoquaux2022failures', 'VERIFIED', 'Crossref') Machine learning for medical imaging: methodological failures and reco
+('hendrycks2019robustness', 'VERIFIED', 'OpenAlex (venue per proceedings record)') Benchmarking Neural Network Robustness to Common Corruptions and Pertu
+('loshchilov2019adamw', 'VERIFIED', 'OpenAlex (venue per proceedings record)') Decoupled Weight Decay Regularization
+('wilcoxon1945', 'VERIFIED', 'Crossref') Individual Comparisons by Ranking Methods
+('holm1979', 'VERIFIED', 'OpenAlex') A Simple Sequentially Rejective Multiple Test Procedure
+('efron1979bootstrap', 'VERIFIED', 'Crossref') Bootstrap Methods: Another Look at the Jackknife
+('paszke2019pytorch', 'VERIFIED', 'OpenAlex (venue per proceedings record)') PyTorch: An Imperative Style, High-Performance Deep Learning Library
+('vanderwalt2014skimage', 'VERIFIED', 'Crossref') scikit-image: image processing in Python
+('dash2019psorseg', 'VERIFIED', 'Crossref') PsLSNet: Automated psoriasis skin lesion segmentation using modified U
+('fredriksson1978pasi', 'VERIFIED', 'Crossref') Severe Psoriasis – Oral Therapy with a New Retinoid
+('griffiths2021psoriasis', 'VERIFIED', 'Crossref') Psoriasis
+('langan2020ad', 'VERIFIED', 'Crossref') Atopic dermatitis
+('hanifin2001easi', 'VERIFIED', 'Crossref') The eczema area and severity index (EASI): assessment of reliability i
+verified 28/28

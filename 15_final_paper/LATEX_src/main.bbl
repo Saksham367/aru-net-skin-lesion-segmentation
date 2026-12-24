@@ -1,0 +1,256 @@
+\begin{thebibliography}{10}
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\bibcommenthead
+
+\bibitem[\protect\citeauthoryear{Fredriksson and Pettersson}{1978}]{fredriksson1978pasi}
+Fredriksson T, Pettersson U.
+\newblock {Severe Psoriasis -- Oral Therapy with a New Retinoid}.
+\newblock Dermatologica. 1978;p. 238--244.
+\newblock \doi{10.1159/000250839}.
+
+\bibitem[\protect\citeauthoryear{Hanifin et~al.}{2001}]{hanifin2001easi}
+Hanifin JM, Thurston M, Omoto M, Cherill R, Tofte SJ, Graeber M, et~al.
+\newblock {The eczema area and severity index (EASI): assessment of reliability in atopic dermatitis}.
+\newblock Experimental Dermatology. 2001;10(1):11--18.
+\newblock \doi{10.1034/j.1600-0625.2001.100102.x}.
+
+\bibitem[\protect\citeauthoryear{Griffiths et~al.}{2021}]{griffiths2021psoriasis}
+Griffiths CEM, Armstrong AW, Gudjonsson JE, Barker JNWN.
+\newblock {Psoriasis}.
+\newblock The Lancet. 2021;397(10281):1301--1315.
+\newblock \doi{10.1016/s0140-6736(20)32549-6}.
+
+\bibitem[\protect\citeauthoryear{Langan et~al.}{2020}]{langan2020ad}
+Langan SM, Irvine AD, Weidinger S.
+\newblock {Atopic dermatitis}.
+\newblock The Lancet. 2020;396(10247):345--360.
+\newblock \doi{10.1016/s0140-6736(20)31286-1}.
+
+\bibitem[\protect\citeauthoryear{Long et~al.}{2015}]{long2015fcn}
+Long J, Shelhamer E, Darrell T.
+\newblock {Fully convolutional networks for semantic segmentation}.
+\newblock In: 2015 IEEE Conference on Computer Vision and Pattern Recognition (CVPR). IEEE; 2015. p. 3431--3440.
+
+\bibitem[\protect\citeauthoryear{Ronneberger et~al.}{2015}]{ronneberger2015unet}
+Ronneberger O, Fischer P, Brox T.
+\newblock {U-Net: Convolutional Networks for Biomedical Image Segmentation}.
+\newblock In: Lecture Notes in Computer Science. Springer International Publishing; 2015. p. 234--241.
+
+\bibitem[\protect\citeauthoryear{LeCun et~al.}{2015}]{lecun2015deep}
+LeCun Y, Bengio Y, Hinton G.
+\newblock {Deep learning}.
+\newblock Nature. 2015;521(7553):436--444.
+\newblock \doi{10.1038/nature14539}.
+
+\bibitem[\protect\citeauthoryear{Mirikharaji et~al.}{2023}]{mirikharaji2023survey}
+Mirikharaji Z, Abhishek K, Bissoto A, Barata C, Avila S, Valle E, et~al.
+\newblock {A survey on deep learning for skin lesion segmentation}.
+\newblock Medical Image Analysis. 2023;88:102863.
+\newblock \doi{10.1016/j.media.2023.102863}.
+
+\bibitem[\protect\citeauthoryear{Yuan et~al.}{2017}]{yuan2017jaccard}
+Yuan Y, Chao M, Lo YC.
+\newblock {Automatic Skin Lesion Segmentation Using Deep Fully Convolutional Networks With Jaccard Distance}.
+\newblock IEEE Transactions on Medical Imaging. 2017;36(9):1876--1886.
+\newblock \doi{10.1109/tmi.2017.2695227}.
+
+\bibitem[\protect\citeauthoryear{He et~al.}{2016}]{he2016resnet}
+He K, Zhang X, Ren S, Sun J.
+\newblock {Deep Residual Learning for Image Recognition}.
+\newblock In: 2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR). IEEE; 2016. p. 770--778.
+
+\bibitem[\protect\citeauthoryear{Zhang et~al.}{2018}]{zhang2018resunet}
+Zhang Z, Liu Q, Wang Y.
+\newblock {Road Extraction by Deep Residual U-Net}.
+\newblock IEEE Geoscience and Remote Sensing Letters. 2018;15(5):749--753.
+\newblock \doi{10.1109/lgrs.2018.2802944}.
+
+\bibitem[\protect\citeauthoryear{Alom et~al.}{2019}]{alom2019r2unet}
+Alom MZ, Yakopcic C, Hasan M, Taha TM, Asari VK.
+\newblock {Recurrent residual U-Net for medical image segmentation}.
+\newblock Journal of Medical Imaging. 2019;6(01):1--16.
+\newblock \doi{10.1117/1.jmi.6.1.014006}.
+
+\bibitem[\protect\citeauthoryear{Oktay et~al.}{2018}]{oktay2018attention}
+Oktay O, Schlemper J, Folgoc LL, Lee MCH, Heinrich MP, Misawa K, et~al.
+\newblock {Attention U-Net: Learning Where to Look for the Pancreas}.
+\newblock In: Medical Imaging with Deep Learning (MIDL); 2018. .
+
+\bibitem[\protect\citeauthoryear{Schlemper et~al.}{2019}]{schlemper2019attentiongated}
+Schlemper J, Oktay O, Schaap M, Heinrich M, Kainz B, Glocker B, et~al.
+\newblock {Attention gated networks: Learning to leverage salient regions in medical images}.
+\newblock Medical Image Analysis. 2019;53:197--207.
+\newblock \doi{10.1016/j.media.2019.01.012}.
+
+\bibitem[\protect\citeauthoryear{Milletari et~al.}{2016}]{milletari2016vnet}
+Milletari F, Navab N, Ahmadi SA.
+\newblock {V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation}.
+\newblock In: 2016 Fourth International Conference on 3D Vision (3DV). IEEE; 2016. p. 565--571.
+
+\bibitem[\protect\citeauthoryear{Lin et~al.}{2017}]{lin2017focal}
+Lin TY, Goyal P, Girshick R, He K, Dollar P.
+\newblock {Focal Loss for Dense Object Detection}.
+\newblock In: 2017 IEEE International Conference on Computer Vision (ICCV). IEEE; 2017. p. 2999--3007.
+
+\bibitem[\protect\citeauthoryear{Isensee et~al.}{2020}]{isensee2021nnunet}
+Isensee F, Jaeger PF, Kohl SAA, Petersen J, Maier-Hein KH.
+\newblock {nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation}.
+\newblock Nature Methods. 2020;18(2):203--211.
+\newblock \doi{10.1038/s41592-020-01008-z}.
+
+\bibitem[\protect\citeauthoryear{Bouthillier et~al.}{2021}]{bouthillier2021variance}
+Bouthillier X, Delaunay P, Bronzi M, Trofimov A, Nichyporuk B, Szeto J, et~al.
+\newblock {Accounting for Variance in Machine Learning Benchmarks}.
+\newblock arXiv (Cornell University). 2021;\doi{10.48550/arxiv.2103.03098}.
+
+\bibitem[\protect\citeauthoryear{Maier-Hein et~al.}{2024}]{maierhein2024metrics}
+Maier-Hein L, Reinke A, Godau P, Tizabi MD, Buettner F, Christodoulou E, et~al.
+\newblock {Metrics reloaded: recommendations for image analysis validation}.
+\newblock Nature Methods. 2024;21(2):195--212.
+\newblock \doi{10.1038/s41592-023-02151-z}.
+
+\bibitem[\protect\citeauthoryear{Reinke et~al.}{2024}]{reinke2024pitfalls}
+Reinke A, Tizabi MD, Baumgartner M, Eisenmann M, Heckmann-N{\"o}tzel D, Kavur AE, et~al.
+\newblock {Understanding metric-related pitfalls in image analysis validation}.
+\newblock Nature Methods. 2024;21(2):182--194.
+\newblock \doi{10.1038/s41592-023-02150-0}.
+
+\bibitem[\protect\citeauthoryear{Taha and Hanbury}{2015}]{taha2015metrics}
+Taha AA, Hanbury A.
+\newblock {Metrics for evaluating 3D medical image segmentation: analysis, selection, and tool}.
+\newblock BMC Medical Imaging. 2015;15(1):29.
+\newblock \doi{10.1186/s12880-015-0068-x}.
+
+\bibitem[\protect\citeauthoryear{Zhou et~al.}{2018}]{zhou2018unetpp}
+Zhou Z, Rahman~Siddiquee MM, Tajbakhsh N, Liang J.
+\newblock {UNet++: A Nested U-Net Architecture for Medical Image Segmentation}.
+\newblock In: Lecture Notes in Computer Science. Springer International Publishing; 2018. p. 3--11.
+
+\bibitem[\protect\citeauthoryear{Chen et~al.}{2021}]{chen2021transunet}
+Chen J, Lu Y, Yu Q, Luo X, Adeli E, Wang Y, et~al.
+\newblock {TransUNet: Transformers Make Strong Encoders for Medical Image Segmentation}.
+\newblock arXiv (Cornell University). 2021;\doi{10.48550/arxiv.2102.04306}.
+
+\bibitem[\protect\citeauthoryear{Ioffe and Szegedy}{2015}]{ioffe2015bn}
+Ioffe S, Szegedy C.
+\newblock {Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift}.
+\newblock arXiv (Cornell University). 2015;\doi{10.48550/arxiv.1502.03167}.
+
+\bibitem[\protect\citeauthoryear{Jetley et~al.}{2018}]{jetley2018learn}
+Jetley S, Lord NA, Lee N, Torr PHS.
+\newblock {Learn To Pay Attention}.
+\newblock arXiv (Cornell University). 2018;\doi{10.48550/arxiv.1804.02391}.
+
+\bibitem[\protect\citeauthoryear{Gutman et~al.}{2016}]{gutman2016isic}
+Gutman DA, Codella N, Celebi E, Helba B, Marchetti MA, Mishra NK, et~al.
+\newblock {Skin Lesion Analysis toward Melanoma Detection: A Challenge at the International Symposium on Biomedical Imaging (ISBI) 2016, hosted by the International Skin Imaging Collaboration (ISIC)}.
+\newblock In: arXiv preprint arXiv:1605.01397; 2016. .
+
+\bibitem[\protect\citeauthoryear{Codella et~al.}{2018}]{codella2018isic}
+Codella NCF, Gutman D, Celebi ME, Helba B, Marchetti MA, Dusza SW, et~al.
+\newblock {Skin lesion analysis toward melanoma detection: A challenge at the 2017 International symposium on biomedical imaging (ISBI), hosted by the international skin imaging collaboration (ISIC)}.
+\newblock In: 2018 IEEE 15th International Symposium on Biomedical Imaging (ISBI 2018). IEEE; 2018. p. 168--172.
+
+\bibitem[\protect\citeauthoryear{Tschandl et~al.}{2018}]{tschandl2018ham}
+Tschandl P, Rosendahl C, Kittler H.
+\newblock {The HAM10000 dataset, a large collection of multi-source dermatoscopic images of common pigmented skin lesions}.
+\newblock Scientific Data. 2018;5(1):180161.
+\newblock \doi{10.1038/sdata.2018.161}.
+
+\bibitem[\protect\citeauthoryear{Kervadec et~al.}{2021}]{kervadec2019boundary}
+Kervadec H, Bouchtiba J, Desrosiers C, Granger E, Dolz J, Ben~Ayed I.
+\newblock {Boundary loss for highly unbalanced segmentation}.
+\newblock Medical Image Analysis. 2021;67:101851.
+\newblock \doi{10.1016/j.media.2020.101851}.
+
+\bibitem[\protect\citeauthoryear{Kapoor and Narayanan}{2023}]{kapoor2023leakage}
+Kapoor S, Narayanan A.
+\newblock {Leakage and the reproducibility crisis in machine-learning-based science}.
+\newblock Patterns. 2023;4(9):100804.
+\newblock \doi{10.1016/j.patter.2023.100804}.
+
+\bibitem[\protect\citeauthoryear{Varoquaux and Cheplygina}{2022}]{varoquaux2022failures}
+Varoquaux G, Cheplygina V.
+\newblock {Machine learning for medical imaging: methodological failures and recommendations for the future}.
+\newblock npj Digital Medicine. 2022;5(1):48.
+\newblock \doi{10.1038/s41746-022-00592-y}.
+
+\bibitem[\protect\citeauthoryear{Ben{\v{c}}evi{\'c} et~al.}{2024}]{bevcevic2024skincolor}
+Ben{\v{c}}evi{\'c} M, Habijan M, Gali{\'c} I, Babin D, Pi{\v{z}}urica A.
+\newblock {Understanding skin color bias in deep learning-based skin lesion segmentation}.
+\newblock Computer Methods and Programs in Biomedicine. 2024;245:108044.
+\newblock \doi{10.1016/j.cmpb.2024.108044}.
+
+\bibitem[\protect\citeauthoryear{Lakshminarayanan et~al.}{2016}]{lakshminarayanan2017ensembles}
+Lakshminarayanan B, Pritzel A, Blundell C.
+\newblock {Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles}.
+\newblock arXiv (Cornell University). 2016;\doi{10.48550/arxiv.1612.01474}.
+
+\bibitem[\protect\citeauthoryear{Kamnitsas et~al.}{2018}]{kamnitsas2018ensembles}
+Kamnitsas K, Bai W, Ferrante E, McDonagh S, Sinclair M, Pawlowski N, et~al.
+\newblock {Ensembles of Multiple Models and Architectures for Robust Brain Tumour Segmentation}.
+\newblock In: Lecture Notes in Computer Science. Springer International Publishing; 2018. p. 450--462.
+
+\bibitem[\protect\citeauthoryear{Mehrtash et~al.}{2020}]{mehrtash2020confidence}
+Mehrtash A, Wells WM, Tempany CM, Abolmaesumi P, Kapur T.
+\newblock {Confidence Calibration and Predictive Uncertainty Estimation for Deep Medical Image Segmentation}.
+\newblock IEEE Transactions on Medical Imaging. 2020;39(12):3868--3878.
+\newblock \doi{10.1109/tmi.2020.3006437}.
+
+\bibitem[\protect\citeauthoryear{Jungo and Reyes}{2019}]{jungo2019uncertainty}
+Jungo A, Reyes M.
+\newblock {Assessing Reliability and Challenges of Uncertainty Estimations for Medical Image Segmentation}.
+\newblock In: Lecture Notes in Computer Science. Springer International Publishing; 2019. p. 48--56.
+
+\bibitem[\protect\citeauthoryear{Martin~Bland and Altman}{1986}]{bland1986agreement}
+Martin~Bland J, Altman D.
+\newblock {STATISTICAL METHODS FOR ASSESSING AGREEMENT BETWEEN TWO METHODS OF CLINICAL MEASUREMENT}.
+\newblock The Lancet. 1986;327(8476):307--310.
+\newblock \doi{10.1016/s0140-6736(86)90837-8}.
+
+\bibitem[\protect\citeauthoryear{Loshchilov and Hutter}{2019}]{loshchilov2019adamw}
+Loshchilov I, Hutter F.
+\newblock {Decoupled Weight Decay Regularization}.
+\newblock In: International Conference on Learning Representations (ICLR); 2019. .
+
+\bibitem[\protect\citeauthoryear{Paszke et~al.}{2019}]{paszke2019pytorch}
+Paszke A, Gross S, Massa F, Lerer AK, Bradbury J, Chanan G, et~al.
+\newblock {PyTorch: An Imperative Style, High-Performance Deep Learning Library}.
+\newblock In: Advances in Neural Information Processing Systems (NeurIPS); 2019. .
+
+\bibitem[\protect\citeauthoryear{Efron}{1979}]{efron1979bootstrap}
+Efron B.
+\newblock {Bootstrap Methods: Another Look at the Jackknife}.
+\newblock The Annals of Statistics. 1979;7(1).
+\newblock \doi{10.1214/aos/1176344552}.
+
+\bibitem[\protect\citeauthoryear{Wilcoxon}{1945}]{wilcoxon1945}
+Wilcoxon F.
+\newblock {Individual Comparisons by Ranking Methods}.
+\newblock Biometrics Bulletin. 1945;1(6):80.
+\newblock \doi{10.2307/3001968}.
+
+\bibitem[\protect\citeauthoryear{Holm}{1979}]{holm1979}
+Holm S.
+\newblock {A Simple Sequentially Rejective Multiple Test Procedure}.
+\newblock Scandinavian Journal of Statistics. 1979;6:65--70.
+\newblock \doi{10.2307/4615733}.
+
+\bibitem[\protect\citeauthoryear{Hendrycks and Dietterich}{2019}]{hendrycks2019robustness}
+Hendrycks D, Dietterich TG.
+\newblock {Benchmarking Neural Network Robustness to Common Corruptions and Perturbations}.
+\newblock In: International Conference on Learning Representations (ICLR); 2019. .
+
+\bibitem[\protect\citeauthoryear{{van der Walt} et~al.}{2014}]{vanderwalt2014skimage}
+{van der Walt} S, Sch{\"o}nberger JL, Nunez-Iglesias J, Boulogne F, Warner JD, Yager N, et~al.
+\newblock {scikit-image: image processing in Python}.
+\newblock PeerJ. 2014;2:e453.
+\newblock \doi{10.7717/peerj.453}.
+
+\bibitem[\protect\citeauthoryear{Dash et~al.}{2019}]{dash2019psorseg}
+Dash M, Londhe ND, Ghosh S, Semwal A, Sonawane RS.
+\newblock {PsLSNet: Automated psoriasis skin lesion segmentation using modified U-Net-based fully convolutional network}.
+\newblock Biomedical Signal Processing and Control. 2019;52:226--237.
+\newblock \doi{10.1016/j.bspc.2019.04.002}.
+
+\end{thebibliography}

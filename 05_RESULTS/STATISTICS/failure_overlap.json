@@ -1,0 +1,19 @@
+{
+ "n_fail_all": 7,
+ "n_fail_any": 10,
+ "fail_all": [
+  "ISIC_0001242",
+  "ISIC_0003056",
+  "ISIC_0003559",
+  "ISIC_0003728",
+  "ISIC_0008992",
+  "ISIC_0009872",
+  "ISIC_0011338"
+ ],
+ "spearman_min": 0.9351351113050878,
+ "spearman_max": 0.9768499965833669,
+ "failing_area_frac_median": 0.0411822150735294,
+ "all_area_frac_median": 0.2349294026692708,
+ "failing_contrast_median": 14.909725653057937,
+ "all_contrast_median": 16.430298368191536
+}

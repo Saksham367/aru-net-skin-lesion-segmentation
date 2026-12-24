@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\title{Supplementary Material\\[4pt]\large Which components of an attention residual U-Net matter for skin-lesion segmentation? A controlled ablation on ISIC 2016 with boundary metrics, robustness and lesion-size analysis}
+\author{[Authors]}
+\date{}
+
+\begin{document}
+\maketitle
+
+All values were generated from the raw per-run outputs by the released code (\texttt{10\_CODE/}). Models: A, U-Net; B, residual U-Net; C, attention U-Net; D, ARU-Net (residual encoder and attention gates); E, model D with a residual decoder; F, model E trained with a Focal-Dice loss.
+
+\section*{S1. Leakage audit and duplicate test images}
+
+All 1,279 images were compared with a 256-bit difference hash (Hamming distance $\le 10$), and candidate pairs were confirmed by pixel correlation. Two near-duplicate pairs within the training set were kept on the same side of the training/validation split. Three test images duplicate training images:
+\begin{itemize}
+\item ISIC\_0000279 (training ISIC\_0000280);
+\item ISIC\_0001484 (training ISIC\_0001184);
+\item ISIC\_0001685 (training ISIC\_0001385).
+\end{itemize}
+The pairs are listed in \texttt{DATA/audit.json}.
+
+\begin{table}[H]
+\caption{\textbf{Table S1.} Test-set performance without the three duplicated test images.}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lccc@{}}
+\toprule
+Model & Dice & IoU & HD95 (px) \\
+\midrule
+A U-Net & 0.892 & 0.821 & 31.0 \\
+ & (0.879--0.903) & (0.805--0.836) & (27.5--34.8) \\
+B Res. U-Net & 0.893 & 0.822 & 30.6 \\
+ & (0.881--0.904) & (0.807--0.837) & (27.1--34.3) \\
+C Att. U-Net & 0.894 & 0.825 & 30.6 \\
+ & (0.882--0.906) & (0.810--0.840) & (27.0--34.4) \\
+D ARU-Net & 0.892 & 0.821 & 31.3 \\
+ & (0.880--0.903) & (0.806--0.835) & (27.8--35.3) \\
+E ARU-Net+RD & 0.893 & 0.823 & 31.2 \\
+ & (0.880--0.905) & (0.808--0.838) & (27.4--35.4) \\
+F E+Focal-Dice & 0.892 & 0.822 & 32.2 \\
+ & (0.880--0.904) & (0.807--0.836) & (28.5--36.5) \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize As Table 2, excluding the 3 test images that duplicate training images (376 images).\par}
+
+\end{table}
+
+\section*{S2. Robustness}
+\begin{table}[H]
+\caption{\textbf{Table S2.} Mean Dice under test-time acquisition perturbations: Gaussian blur radius 1 and 2; JPEG quality 30 and 10; brightness $\times0.7$ and $\times1.3$; bicubic down- and up-sampling through $112\times112$ pixels.}
+\scriptsize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccccccc@{}}
+\toprule
+Model & clean & blur 1 & blur 2 & JPEG 30 & JPEG 10 & dark 0.7 & bright 1.3 & 112 px \\
+\midrule
+A U-Net & 0.892 & 0.890 & 0.887 & 0.890 & 0.873 & 0.866 & 0.868 & 0.891 \\
+B Residual U-Net & 0.893 & 0.890 & 0.887 & 0.890 & 0.874 & 0.858 & 0.871 & 0.892 \\
+C Attention U-Net & 0.895 & 0.892 & 0.890 & 0.892 & 0.875 & 0.864 & 0.880 & 0.893 \\
+D ARU-Net & 0.892 & 0.889 & 0.886 & 0.889 & 0.872 & 0.852 & 0.872 & 0.891 \\
+E ARU-Net + residual decoder & 0.893 & 0.890 & 0.888 & 0.890 & 0.873 & 0.851 & 0.870 & 0.891 \\
+F E + Focal-Dice loss & 0.893 & 0.890 & 0.887 & 0.889 & 0.873 & 0.851 & 0.869 & 0.891 \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize Mean Dice on the official test set (seed-averaged) with perturbations applied to the test images at inference.\par}
+
+\end{table}
+
+\section*{S3. Lesion size and contrast}
+\begin{table}[H]
+\caption{\textbf{Table S3.} Dice and HD95 (pixels) by tertile of lesion area fraction and of lesion--skin lightness contrast.}
+\scriptsize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llcccccc@{}}
+\toprule
+Model & Metric & size: small & medium & large & contrast: low & medium & high \\
+\midrule
+A U-Net & Dice & 0.848 & 0.907 & 0.921 & 0.867 & 0.895 & 0.914 \\
+ & HD95 & 32.9 & 26.0 & 33.7 & 36.9 & 31.4 & 24.4 \\
+B Residual U-Net & Dice & 0.849 & 0.906 & 0.925 & 0.868 & 0.898 & 0.913 \\
+ & HD95 & 30.9 & 27.7 & 32.8 & 34.8 & 31.2 & 25.2 \\
+C Attention U-Net & Dice & 0.850 & 0.909 & 0.925 & 0.869 & 0.900 & 0.915 \\
+ & HD95 & 32.6 & 26.2 & 32.7 & 35.5 & 31.0 & 24.9 \\
+D ARU-Net & Dice & 0.846 & 0.908 & 0.923 & 0.867 & 0.895 & 0.914 \\
+ & HD95 & 33.3 & 26.4 & 33.8 & 35.3 & 32.8 & 25.5 \\
+E ARU-Net + residual decoder & Dice & 0.851 & 0.906 & 0.923 & 0.868 & 0.899 & 0.914 \\
+ & HD95 & 32.3 & 27.7 & 33.0 & 35.0 & 31.1 & 27.0 \\
+F E + Focal-Dice loss & Dice & 0.852 & 0.906 & 0.920 & 0.865 & 0.899 & 0.914 \\
+ & HD95 & 34.3 & 26.9 & 34.9 & 36.8 & 31.8 & 27.6 \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize Tertiles of the ground-truth lesion area fraction and of the lesion--skin lightness contrast (CIE $L^*$) of the test images (n per tertile: 127, 126, 126).\par}
+
+\end{table}
+
+\section*{S4. Thresholds}
+\begin{table}[H]
+\caption{\textbf{Table S4.} Validation-selected binarisation thresholds and validation Dice per run.}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lccc@{}}
+\toprule
+Model & Seed & Threshold & Validation Dice \\
+\midrule
+A U-Net & 0 & 0.55 & 0.8956 \\
+A U-Net & 1 & 0.55 & 0.8859 \\
+B Residual U-Net & 0 & 0.50 & 0.8969 \\
+B Residual U-Net & 1 & 0.45 & 0.8903 \\
+C Attention U-Net & 0 & 0.45 & 0.9009 \\
+C Attention U-Net & 1 & 0.55 & 0.8939 \\
+D ARU-Net & 0 & 0.50 & 0.8916 \\
+D ARU-Net & 1 & 0.45 & 0.8905 \\
+E ARU-Net + residual decoder & 0 & 0.50 & 0.8947 \\
+E ARU-Net + residual decoder & 1 & 0.50 & 0.8881 \\
+F E + Focal-Dice loss & 0 & 0.50 & 0.8938 \\
+F E + Focal-Dice loss & 1 & 0.50 & 0.8860 \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize Threshold maximising mean validation Dice over 0.30--0.70 (step 0.05); computed at network resolution.\par}
+
+\end{table}
+
+\section*{S5. Further metrics}
+\begin{table}[H]
+\caption{\textbf{Table S5.} Precision, recall, specificity and average symmetric surface distance (ASSD).}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccc@{}}
+\toprule
+Model & Precision & Recall & Specificity & ASSD (px) \\
+\midrule
+A U-Net & 0.902 & 0.913 & 0.961 & 12.4 \\
+ & (0.886--0.918) & (0.902--0.923) & (0.952--0.969) & (10.8--14.1) \\
+B Res. U-Net & 0.897 & 0.919 & 0.956 & 12.1 \\
+ & (0.882--0.913) & (0.908--0.929) & (0.947--0.965) & (10.5--13.8) \\
+C Att. U-Net & 0.901 & 0.920 & 0.957 & 11.9 \\
+ & (0.886--0.916) & (0.910--0.930) & (0.948--0.965) & (10.3--13.7) \\
+D ARU-Net & 0.899 & 0.917 & 0.958 & 12.2 \\
+ & (0.884--0.914) & (0.907--0.928) & (0.948--0.966) & (10.6--13.9) \\
+E ARU-Net+RD & 0.903 & 0.913 & 0.959 & 12.8 \\
+ & (0.887--0.919) & (0.901--0.924) & (0.950--0.968) & (10.7--15.5) \\
+F E+Focal-Dice & 0.903 & 0.912 & 0.961 & 13.0 \\
+ & (0.888--0.918) & (0.901--0.922) & (0.953--0.969) & (10.9--15.7) \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize Official ISIC 2016 test set (379 images); per-image metrics at stored resolution, averaged over two seeds; 95\% image-bootstrap CI (second row). ASSD in pixels of the stored masks (longer side 512).\par}
+
+\end{table}
+
+\section*{S6. Training curves and failures}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/figS1_training.png}
+\caption{\textbf{Figure S1.} Validation Dice per epoch for both seeds of each model.}
+\end{figure}
+
+The following seven test images had a Dice below 0.5 with all six models: ISIC\_0001242, ISIC\_0003056, ISIC\_0003559, ISIC\_0003728, ISIC\_0008992, ISIC\_0009872 and ISIC\_0011338. Per-image metrics for every model and seed are in \texttt{DATA/per\_image.csv.gz}.
+
+\end{document}

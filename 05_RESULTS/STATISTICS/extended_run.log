@@ -1,0 +1,57 @@
+gates C_attunet
+gates D_arunet
+         config   dice  precision  recall  overseg    hd95    n  size_t
+0        A_unet  0.892      0.902   0.913    0.493  30.897  379     all
+1     B_resunet  0.893      0.897   0.919    0.541  30.440  379     all
+2     C_attunet  0.895      0.901   0.920    0.533  30.488  379     all
+3      D_arunet  0.892      0.899   0.917    0.538  31.195  379     all
+4   E_arunet_rd  0.893      0.903   0.913    0.501  31.033  379     all
+5   F_arunet_fd  0.893      0.903   0.912    0.499  32.048  379     all
+0        A_unet  0.848      0.835   0.919    0.606  32.915  127   small
+1        A_unet  0.907      0.924   0.912    0.476  26.025  126  medium
+2        A_unet  0.921      0.949   0.906    0.397  33.736  126   large
+3     B_resunet  0.849      0.832   0.925    0.654  30.882  127   small
+4     B_resunet  0.906      0.917   0.916    0.524  27.668  126  medium
+5     B_resunet  0.925      0.944   0.916    0.444  32.765  126   large
+6     C_attunet  0.850      0.835   0.929    0.677  32.558  127   small
+7     C_attunet  0.909      0.924   0.916    0.516  26.162  126  medium
+8     C_attunet  0.925      0.945   0.916    0.405  32.727  126   large
+9      D_arunet  0.846      0.830   0.925    0.661  33.347  127   small
+10     D_arunet  0.908      0.920   0.916    0.516  26.382  126  medium
+11     D_arunet  0.923      0.947   0.911    0.437  33.837  126   large
+12  E_arunet_rd  0.851      0.839   0.918    0.591  32.344  127   small
+13  E_arunet_rd  0.906      0.922   0.913    0.492  27.726  126  medium
+14  E_arunet_rd  0.923      0.950   0.908    0.421  33.019  126   large
+15  F_arunet_fd  0.852      0.839   0.921    0.638  34.304  127   small
+16  F_arunet_fd  0.906      0.921   0.912    0.484  26.931  126  medium
+17  F_arunet_fd  0.920      0.950   0.902    0.373  34.890  126   large
+        config  dice_seed0  dice_seed1  abs_diff  spearman_seeds  frac_images_absdiff_gt_005
+0       A_unet      0.8948      0.8890    0.0058          0.9266                      0.1029
+1    B_resunet      0.8934      0.8929    0.0006          0.9218                      0.1082
+2    C_attunet      0.8947      0.8946    0.0001          0.9160                      0.1029
+3     D_arunet      0.8909      0.8932    0.0022          0.9192                      0.1082
+4  E_arunet_rd      0.8937      0.8933    0.0004          0.9393                      0.0818
+5  F_arunet_fd      0.8952      0.8903    0.0049          0.8955                      0.1187
+      config  gate  resolution  inside  outside  frac_images_inside_gt_outside  pixel_auroc   mean     sd
+0  C_attunet     0         192   0.450    0.502                          0.364        0.408  0.478  0.173
+1  C_attunet     1          96   0.586    0.478                          0.665        0.474  0.492  0.179
+2  C_attunet     2          48   0.541    0.511                          0.623        0.522  0.515  0.207
+3  C_attunet     3          24   0.455    0.488                          0.478        0.489  0.493  0.218
+4   D_arunet     0         192   0.474    0.513                          0.412        0.422  0.498  0.177
+5   D_arunet     1          96   0.498    0.487                          0.559        0.551  0.479  0.191
+6   D_arunet     2          48   0.741    0.412                          0.987        0.882  0.493  0.210
+7   D_arunet     3          24   0.749    0.361                          0.997        0.930  0.474  0.217
+                                module  lines
+0                            common.py     38
+1                   evaluation/cost.py     45
+2               evaluation/evaluate.py    114
+3                experiments/models.py     52
+4                 experiments/train.py     97
+5   figure_generation/make_diagrams.py     44
+6    figure_generation/make_figures.py    100
+7        figure_generation/pubstyle.py     47
+8       preprocessing/build_dataset.py     62
+9             preprocessing/perturb.py     19
+10     statistics/extended_analysis.py    150
+11      statistics/failure_analysis.py     31
+12     table_generation/make_tables.py     89

@@ -1,0 +1,338 @@
+{
+"ronneberger2015unet": {
+"bib": "@incollection{ronneberger2015unet,\n  author = {Ronneberger, Olaf and Fischer, Philipp and Brox, Thomas},\n  title = {{U-Net: Convolutional Networks for Biomedical Image Segmentation}},\n  year = {2015},\n  doi = {10.1007/978-3-319-24574-4_28},\n  booktitle = {Lecture Notes in Computer Science},\n  pages = {234--241},\n  publisher = {Springer International Publishing}\n}\n",
+"row": [
+"ronneberger2015unet",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1007/978-3-319-24574-4_28",
+"U-Net: Convolutional Networks for Biomedical Image Segmentation",
+"Lecture Notes in Computer Science 2015",
+"1.00"
+]
+},
+"oktay2018attention": {
+"bib": "@inproceedings{oktay2018attention,\n  author = {Ozan Oktay and Jo Schlemper and Lo\u00efc Le Folgoc and Matthew Chung Hai Lee and Mattias P. Heinrich\u202c and Kazunari Misawa and Kensaku Mori and Steven McDonagh and Nils Hammerla and Bernhard Kainz and Ben Glocker and Daniel Rueckert},\n  title = {{Attention U-Net: Learning Where to Look for the Pancreas}},\n  year = {2018},\n  doi = {10.48550/arxiv.1804.03999},\n  booktitle = {Medical Imaging with Deep Learning (MIDL)}\n}\n",
+"row": [
+"oktay2018attention",
+"VERIFIED",
+"OpenAlex (venue per proceedings record)",
+"https://doi.org/10.48550/arxiv.1804.03999",
+"Attention U-Net: Learning Where to Look for the Pancreas",
+"Medical Imaging with Deep Learning (MIDL) 2018",
+"1.00"
+]
+},
+"zhang2018resunet": {
+"bib": "@article{zhang2018resunet,\n  author = {Zhang, Zhengxin and Liu, Qingjie and Wang, Yunhong},\n  title = {{Road Extraction by Deep Residual U-Net}},\n  year = {2018},\n  doi = {10.1109/lgrs.2018.2802944},\n  journal = {IEEE Geoscience and Remote Sensing Letters},\n  volume = {15},\n  number = {5},\n  pages = {749--753}\n}\n",
+"row": [
+"zhang2018resunet",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1109/lgrs.2018.2802944",
+"Road Extraction by Deep Residual U-Net",
+"IEEE Geoscience and Remote Sensing Letters 2018",
+"1.00"
+]
+},
+"he2016resnet": {
+"bib": "@inproceedings{he2016resnet,\n  author = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},\n  title = {{Deep Residual Learning for Image Recognition}},\n  year = {2016},\n  doi = {10.1109/cvpr.2016.90},\n  booktitle = {2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},\n  pages = {770--778},\n  publisher = {IEEE}\n}\n",
+"row": [
+"he2016resnet",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1109/cvpr.2016.90",
+"Deep Residual Learning for Image Recognition",
+"2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR) 2016",
+"1.00"
+]
+},
+"alom2019r2unet": {
+"bib": "@article{alom2019r2unet,\n  author = {Alom, Md Zahangir and Yakopcic, Chris and Hasan, Mahmudul and Taha, Tarek M. and Asari, Vijayan K.},\n  title = {{Recurrent residual U-Net for medical image segmentation}},\n  year = {2019},\n  doi = {10.1117/1.jmi.6.1.014006},\n  journal = {Journal of Medical Imaging},\n  volume = {6},\n  number = {01},\n  pages = {1--16}\n}\n",
+"row": [
+"alom2019r2unet",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1117/1.jmi.6.1.014006",
+"Recurrent residual U-Net for medical image segmentation",
+"Journal of Medical Imaging 2019",
+"1.00"
+]
+},
+"gutman2016isic": {
+"bib": "@inproceedings{gutman2016isic,\n  author = {David A. Gutman and Noel Codella and E. Celebi and Brian Helba and Michael Armando Marchetti and Nabin K. Mishra and Allan C. Halpern},\n  title = {{Skin Lesion Analysis toward Melanoma Detection: A Challenge at the International Symposium on Biomedical Imaging (ISBI) 2016, hosted by the International Skin Imaging Collaboration (ISIC)}},\n  year = {2016},\n  doi = {10.48550/arxiv.1605.01397},\n  booktitle = {arXiv preprint arXiv:1605.01397}\n}\n",
+"row": [
+"gutman2016isic",
+"VERIFIED",
+"OpenAlex (venue per proceedings record)",
+"https://doi.org/10.48550/arxiv.1605.01397",
+"Skin Lesion Analysis toward Melanoma Detection: A Challenge at the International Symposium on Biomedical Imaging (ISBI) 2016, hosted by the International Skin Imaging Collaboration (ISIC)",
+"arXiv preprint arXiv:1605.01397 2016",
+"1.00"
+]
+},
+"codella2018isic": {
+"bib": "@inproceedings{codella2018isic,\n  author = {Codella, Noel C. F. and Gutman, David and Celebi, M. Emre and Helba, Brian and Marchetti, Michael A. and Dusza, Stephen W. and Kalloo, Aadi and Liopyris, Konstantinos and Mishra, Nabin and Kittler, Harald and Halpern, Allan},\n  title = {{Skin lesion analysis toward melanoma detection: A challenge at the 2017 International symposium on biomedical imaging (ISBI), hosted by the international skin imaging collaboration (ISIC)}},\n  year = {2018},\n  doi = {10.1109/isbi.2018.8363547},\n  booktitle = {2018 IEEE 15th International Symposium on Biomedical Imaging (ISBI 2018)},\n  pages = {168--172},\n  publisher = {IEEE}\n}\n",
+"row": [
+"codella2018isic",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1109/isbi.2018.8363547",
+"Skin lesion analysis toward melanoma detection: A challenge at the 2017 International symposium on biomedical imaging (ISBI), hosted by the international skin imaging collaboration (ISIC)",
+"2018 IEEE 15th International Symposium on Biomedical Imaging (ISBI 2018) 2018",
+"1.00"
+]
+},
+"milletari2016vnet": {
+"bib": "@inproceedings{milletari2016vnet,\n  author = {Milletari, Fausto and Navab, Nassir and Ahmadi, Seyed-Ahmad},\n  title = {{V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation}},\n  year = {2016},\n  doi = {10.1109/3dv.2016.79},\n  booktitle = {2016 Fourth International Conference on 3D Vision (3DV)},\n  pages = {565--571},\n  publisher = {IEEE}\n}\n",
+"row": [
+"milletari2016vnet",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1109/3dv.2016.79",
+"V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation",
+"2016 Fourth International Conference on 3D Vision (3DV) 2016",
+"1.00"
+]
+},
+"lin2017focal": {
+"bib": "@inproceedings{lin2017focal,\n  author = {Lin, Tsung-Yi and Goyal, Priya and Girshick, Ross and He, Kaiming and Dollar, Piotr},\n  title = {{Focal Loss for Dense Object Detection}},\n  year = {2017},\n  doi = {10.1109/iccv.2017.324},\n  booktitle = {2017 IEEE International Conference on Computer Vision (ICCV)},\n  pages = {2999--3007},\n  publisher = {IEEE}\n}\n",
+"row": [
+"lin2017focal",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1109/iccv.2017.324",
+"Focal Loss for Dense Object Detection",
+"2017 IEEE International Conference on Computer Vision (ICCV) 2017",
+"1.00"
+]
+},
+"maierhein2024metrics": {
+"bib": "@article{maierhein2024metrics,\n  author = {Maier-Hein, Lena and Reinke, Annika and Godau, Patrick and Tizabi, Minu D. and Buettner, Florian and Christodoulou, Evangelia and Glocker, Ben and Isensee, Fabian and Kleesiek, Jens and Kozubek, Michal and Reyes, Mauricio and Riegler, Michael A. and Wiesenfarth, Manuel and Kavur, A. Emre and Sudre, Carole H. and Baumgartner, Michael and Eisenmann, Matthias and Heckmann-N\u00f6tzel, Doreen and R\u00e4dsch, Tim and Acion, Laura and Antonelli, Michela and Arbel, Tal and Bakas, Spyridon and Benis, Arriel and Blaschko, Matthew B. and Cardoso, M. Jorge and Cheplygina, Veronika and Cimini, Beth A. and Collins, Gary S. and Farahani, Keyvan and Ferrer, Luciana and Galdran, Adrian and van Ginneken, Bram and Haase, Robert and Hashimoto, Daniel A. and Hoffman, Michael M. and Huisman, Merel and Jannin, Pierre and Kahn, Charles E. and Kainmueller, Dagmar and Kainz, Bernhard and Karargyris, Alexandros and Karthikesalingam, Alan and Kofler, Florian and Kopp-Schneider, Annette and Kreshuk, Anna and Kurc, Tahsin and Landman, Bennett A. and Litjens, Geert and Madani, Amin and Maier-Hein, Klaus and Martel, Anne L. and Mattson, Peter and Meijering, Erik and Menze, Bjoern and Moons, Karel G. M. and M\u00fcller, Henning and Nichyporuk, Brennan and Nickel, Felix and Petersen, Jens and Rajpoot, Nasir and Rieke, Nicola and Saez-Rodriguez, Julio and S\u00e1nchez, Clara I. and Shetty, Shravya and van Smeden, Maarten and Summers, Ronald M. and Taha, Abdel A. and Tiulpin, Aleksei and Tsaftaris, Sotirios A. and Van Calster, Ben and Varoquaux, Ga\u00ebl and J\u00e4ger, Paul F.},\n  title = {{Metrics reloaded: recommendations for image analysis validation}},\n  year = {2024},\n  doi = {10.1038/s41592-023-02151-z},\n  journal = {Nature Methods},\n  volume = {21},\n  number = {2},\n  pages = {195--212}\n}\n",
+"row": [
+"maierhein2024metrics",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1038/s41592-023-02151-z",
+"Metrics reloaded: recommendations for image analysis validation",
+"Nature Methods 2024",
+"1.00"
+]
+},
+"taha2015metrics": {
+"bib": "@article{taha2015metrics,\n  author = {Taha, Abdel Aziz and Hanbury, Allan},\n  title = {{Metrics for evaluating 3D medical image segmentation: analysis, selection, and tool}},\n  year = {2015},\n  doi = {10.1186/s12880-015-0068-x},\n  journal = {BMC Medical Imaging},\n  volume = {15},\n  number = {1},\n  pages = {29}\n}\n",
+"row": [
+"taha2015metrics",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1186/s12880-015-0068-x",
+"Metrics for evaluating 3D medical image segmentation: analysis, selection, and tool",
+"BMC Medical Imaging 2015",
+"1.00"
+]
+},
+"isensee2021nnunet": {
+"bib": "@article{isensee2021nnunet,\n  author = {Isensee, Fabian and Jaeger, Paul F. and Kohl, Simon A. A. and Petersen, Jens and Maier-Hein, Klaus H.},\n  title = {{nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation}},\n  year = {2020},\n  doi = {10.1038/s41592-020-01008-z},\n  journal = {Nature Methods},\n  volume = {18},\n  number = {2},\n  pages = {203--211}\n}\n",
+"row": [
+"isensee2021nnunet",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1038/s41592-020-01008-z",
+"nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation",
+"Nature Methods 2020",
+"1.00"
+]
+},
+"mirikharaji2023survey": {
+"bib": "@article{mirikharaji2023survey,\n  author = {Mirikharaji, Zahra and Abhishek, Kumar and Bissoto, Alceu and Barata, Catarina and Avila, Sandra and Valle, Eduardo and Celebi, M. Emre and Hamarneh, Ghassan},\n  title = {{A survey on deep learning for skin lesion segmentation}},\n  year = {2023},\n  doi = {10.1016/j.media.2023.102863},\n  journal = {Medical Image Analysis},\n  volume = {88},\n  pages = {102863}\n}\n",
+"row": [
+"mirikharaji2023survey",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1016/j.media.2023.102863",
+"A survey on deep learning for skin lesion segmentation",
+"Medical Image Analysis 2023",
+"1.00"
+]
+},
+"yuan2017jaccard": {
+"bib": "@article{yuan2017jaccard,\n  author = {Yuan, Yading and Chao, Ming and Lo, Yeh-Chi},\n  title = {{Automatic Skin Lesion Segmentation Using Deep Fully Convolutional Networks With Jaccard Distance}},\n  year = {2017},\n  doi = {10.1109/tmi.2017.2695227},\n  journal = {IEEE Transactions on Medical Imaging},\n  volume = {36},\n  number = {9},\n  pages = {1876--1886}\n}\n",
+"row": [
+"yuan2017jaccard",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1109/tmi.2017.2695227",
+"Automatic Skin Lesion Segmentation Using Deep Fully Convolutional Networks With Jaccard Distance",
+"IEEE Transactions on Medical Imaging 2017",
+"1.00"
+]
+},
+"bevcevic2024skincolor": {
+"bib": "@article{bevcevic2024skincolor,\n  author = {Ben\u010devi\u0107, Marin and Habijan, Marija and Gali\u0107, Irena and Babin, Danilo and Pi\u017eurica, Aleksandra},\n  title = {{Understanding skin color bias in deep learning-based skin lesion segmentation}},\n  year = {2024},\n  doi = {10.1016/j.cmpb.2024.108044},\n  journal = {Computer Methods and Programs in Biomedicine},\n  volume = {245},\n  pages = {108044}\n}\n",
+"row": [
+"bevcevic2024skincolor",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1016/j.cmpb.2024.108044",
+"Understanding skin color bias in deep learning-based skin lesion segmentation",
+"Computer Methods and Programs in Biomedicine 2024",
+"1.00"
+]
+},
+"varoquaux2022failures": {
+"bib": "@article{varoquaux2022failures,\n  author = {Varoquaux, Ga\u00ebl and Cheplygina, Veronika},\n  title = {{Machine learning for medical imaging: methodological failures and recommendations for the future}},\n  year = {2022},\n  doi = {10.1038/s41746-022-00592-y},\n  journal = {npj Digital Medicine},\n  volume = {5},\n  number = {1},\n  pages = {48}\n}\n",
+"row": [
+"varoquaux2022failures",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1038/s41746-022-00592-y",
+"Machine learning for medical imaging: methodological failures and recommendations for the future",
+"npj Digital Medicine 2022",
+"1.00"
+]
+},
+"hendrycks2019robustness": {
+"bib": "@inproceedings{hendrycks2019robustness,\n  author = {Dan Hendrycks and Thomas G. Dietterich},\n  title = {{Benchmarking Neural Network Robustness to Common Corruptions and Perturbations}},\n  year = {2019},\n  doi = {10.48550/arxiv.1903.12261},\n  booktitle = {International Conference on Learning Representations (ICLR)}\n}\n",
+"row": [
+"hendrycks2019robustness",
+"VERIFIED",
+"OpenAlex (venue per proceedings record)",
+"https://doi.org/10.48550/arxiv.1903.12261",
+"Benchmarking Neural Network Robustness to Common Corruptions and Perturbations",
+"International Conference on Learning Representations (ICLR) 2019",
+"1.00"
+]
+},
+"loshchilov2019adamw": {
+"bib": "@inproceedings{loshchilov2019adamw,\n  author = {Ilya Loshchilov and Frank Hutter},\n  title = {{Decoupled Weight Decay Regularization}},\n  year = {2019},\n  doi = {10.48550/arxiv.1711.05101},\n  booktitle = {International Conference on Learning Representations (ICLR)}\n}\n",
+"row": [
+"loshchilov2019adamw",
+"VERIFIED",
+"OpenAlex (venue per proceedings record)",
+"https://doi.org/10.48550/arxiv.1711.05101",
+"Decoupled Weight Decay Regularization",
+"International Conference on Learning Representations (ICLR) 2019",
+"0.85"
+]
+},
+"wilcoxon1945": {
+"bib": "@article{wilcoxon1945,\n  author = {Wilcoxon, Frank},\n  title = {{Individual Comparisons by Ranking Methods}},\n  year = {1945},\n  doi = {10.2307/3001968},\n  journal = {Biometrics Bulletin},\n  volume = {1},\n  number = {6},\n  pages = {80}\n}\n",
+"row": [
+"wilcoxon1945",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.2307/3001968",
+"Individual Comparisons by Ranking Methods",
+"Biometrics Bulletin 1945",
+"1.00"
+]
+},
+"holm1979": {
+"bib": "@article{holm1979,\n  author = {Sture Holm},\n  title = {{A Simple Sequentially Rejective Multiple Test Procedure}},\n  year = {1979},\n  doi = {10.2307/4615733},\n  journal = {Scandinavian Journal of Statistics},\n  volume = {6},\n  pages = {65--70}\n}\n",
+"row": [
+"holm1979",
+"VERIFIED",
+"OpenAlex",
+"https://doi.org/10.2307/4615733",
+"A Simple Sequentially Rejective Multiple Test Procedure",
+"Scandinavian Journal of Statistics 1979",
+"1.00"
+]
+},
+"efron1979bootstrap": {
+"bib": "@article{efron1979bootstrap,\n  author = {Efron, B.},\n  title = {{Bootstrap Methods: Another Look at the Jackknife}},\n  year = {1979},\n  doi = {10.1214/aos/1176344552},\n  journal = {The Annals of Statistics},\n  volume = {7},\n  number = {1}\n}\n",
+"row": [
+"efron1979bootstrap",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1214/aos/1176344552",
+"Bootstrap Methods: Another Look at the Jackknife",
+"The Annals of Statistics 1979",
+"1.00"
+]
+},
+"paszke2019pytorch": {
+"bib": "@inproceedings{paszke2019pytorch,\n  author = {Adam Paszke and Sam Gross and Francisco Massa and Adam K. Lerer and James Bradbury and Gregory Chanan and Trevor Killeen and Zeming Lin and Natalia E. Gimelshein and Luca Antiga and Alban Desmaison and K\u00f6pf, Andreas and Edward Z. Yang and Zachary DeVito and Martin Raison and Alykhan Tejani and Sasank Chilamkurthy and Benoit Steiner and Lu Fang and Junjie Bai and Soumith Chintala},\n  title = {{PyTorch: An Imperative Style, High-Performance Deep Learning Library}},\n  year = {2019},\n  doi = {10.48550/arxiv.1912.01703},\n  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)}\n}\n",
+"row": [
+"paszke2019pytorch",
+"VERIFIED",
+"OpenAlex (venue per proceedings record)",
+"https://doi.org/10.48550/arxiv.1912.01703",
+"PyTorch: An Imperative Style, High-Performance Deep Learning Library",
+"Advances in Neural Information Processing Systems (NeurIPS) 2019",
+"1.00"
+]
+},
+"vanderwalt2014skimage": {
+"bib": "@article{vanderwalt2014skimage,\n  author = {van der Walt, St\u00e9fan and Sch\u00f6nberger, Johannes L. and Nunez-Iglesias, Juan and Boulogne, Fran\u00e7ois and Warner, Joshua D. and Yager, Neil and Gouillart, Emmanuelle and Yu, Tony},\n  title = {{scikit-image: image processing in Python}},\n  year = {2014},\n  doi = {10.7717/peerj.453},\n  journal = {PeerJ},\n  volume = {2},\n  pages = {e453}\n}\n",
+"row": [
+"vanderwalt2014skimage",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.7717/peerj.453",
+"scikit-image: image processing in Python",
+"PeerJ 2014",
+"1.00"
+]
+},
+"dash2019psorseg": {
+"bib": "@article{dash2019psorseg,\n  author = {Dash, Manoranjan and Londhe, Narendra D. and Ghosh, Subhojit and Semwal, Ashish and Sonawane, Rajendra S.},\n  title = {{PsLSNet: Automated psoriasis skin lesion segmentation using modified U-Net-based fully convolutional network}},\n  year = {2019},\n  doi = {10.1016/j.bspc.2019.04.002},\n  journal = {Biomedical Signal Processing and Control},\n  volume = {52},\n  pages = {226--237}\n}\n",
+"row": [
+"dash2019psorseg",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1016/j.bspc.2019.04.002",
+"PsLSNet: Automated psoriasis skin lesion segmentation using modified U-Net-based fully convolutional network",
+"Biomedical Signal Processing and Control 2019",
+"1.00"
+]
+},
+"fredriksson1978pasi": {
+"bib": "@article{fredriksson1978pasi,\n  author = {Fredriksson, T. and Pettersson, U.},\n  title = {{Severe Psoriasis \u2013 Oral Therapy with a New Retinoid}},\n  year = {2009},\n  doi = {10.1159/000250839},\n  journal = {Dermatologica},\n  pages = {238--244}\n}\n",
+"row": [
+"fredriksson1978pasi",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1159/000250839",
+"Severe Psoriasis \u2013 Oral Therapy with a New Retinoid",
+"Dermatologica 2009",
+"0.98"
+]
+},
+"griffiths2021psoriasis": {
+"bib": "@article{griffiths2021psoriasis,\n  author = {Griffiths, Christopher E M and Armstrong, April W and Gudjonsson, Johann E and Barker, Jonathan N W N},\n  title = {{Psoriasis}},\n  year = {2021},\n  doi = {10.1016/s0140-6736(20)32549-6},\n  journal = {The Lancet},\n  volume = {397},\n  number = {10281},\n  pages = {1301--1315}\n}\n",
+"row": [
+"griffiths2021psoriasis",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1016/s0140-6736(20)32549-6",
+"Psoriasis",
+"The Lancet 2021",
+"1.00"
+]
+},
+"langan2020ad": {
+"bib": "@article{langan2020ad,\n  author = {Langan, Sin\u00e9ad M and Irvine, Alan D and Weidinger, Stephan},\n  title = {{Atopic dermatitis}},\n  year = {2020},\n  doi = {10.1016/s0140-6736(20)31286-1},\n  journal = {The Lancet},\n  volume = {396},\n  number = {10247},\n  pages = {345--360}\n}\n",
+"row": [
+"langan2020ad",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1016/s0140-6736(20)31286-1",
+"Atopic dermatitis",
+"The Lancet 2020",
+"1.00"
+]
+},
+"hanifin2001easi": {
+"bib": "@article{hanifin2001easi,\n  author = {Hanifin, J. M. and Thurston, M. and Omoto, M. and Cherill, R. and Tofte, S. J. and Graeber, M. and Evaluator Group, The Easi},\n  title = {{The eczema area and severity index (EASI): assessment of reliability in atopic dermatitis}},\n  year = {2001},\n  doi = {10.1034/j.1600-0625.2001.100102.x},\n  journal = {Experimental Dermatology},\n  volume = {10},\n  number = {1},\n  pages = {11--18}\n}\n",
+"row": [
+"hanifin2001easi",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1034/j.1600-0625.2001.100102.x",
+"The eczema area and severity index (EASI): assessment of reliability in atopic dermatitis",
+"Experimental Dermatology 2001",
+"1.00"
+]
+}
+}

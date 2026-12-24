@@ -1,0 +1,34 @@
+\scriptsize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lccc@{}}
+\toprule
+Contrast & $\Delta$ Dice & $\Delta$ IoU & $\Delta$ HD95 (px) \\
+\midrule
+B $-$ A & +0.001 & +0.001 & $-$0.5 \\
+(residual blocks) & ($-$0.002 to +0.004) & ($-$0.003 to +0.006) & ($-$2.0 to +1.0) \\
+ & $p_\mathrm{H}$ 1.000 & $p_\mathrm{H}$ 1.000 & $p_\mathrm{H}$ 1.000 \\
+\addlinespace
+C $-$ A & +0.003$^{*}$ & +0.005$^{*}$ & $-$0.4 \\
+(attention gates) & (0.000 to +0.005) & (+0.001 to +0.008) & ($-$1.7 to +1.0) \\
+ & $p_\mathrm{H}$ 0.001 & $p_\mathrm{H}$ 0.001 & $p_\mathrm{H}$ 0.156 \\
+\addlinespace
+D $-$ A & 0.000 & 0.000 & +0.3 \\
+(ARU-Net) & ($-$0.004 to +0.004) & ($-$0.005 to +0.004) & ($-$1.2 to +1.7) \\
+ & $p_\mathrm{H}$ 1.000 & $p_\mathrm{H}$ 1.000 & $p_\mathrm{H}$ 1.000 \\
+\addlinespace
+E $-$ D & +0.001$^{*}$ & +0.003$^{*}$ & $-$0.2$^{*}$ \\
+(residual decoder) & ($-$0.002 to +0.004) & ($-$0.001 to +0.006) & ($-$1.9 to +2.3) \\
+ & $p_\mathrm{H}$ 0.025 & $p_\mathrm{H}$ 0.022 & $p_\mathrm{H}$ 0.022 \\
+\addlinespace
+F $-$ E & $-$0.001 & $-$0.001 & +1.0$^{*}$ \\
+(Focal-Dice loss) & ($-$0.003 to +0.001) & ($-$0.004 to +0.001) & ($-$0.2 to +2.3) \\
+ & $p_\mathrm{H}$ 0.081 & $p_\mathrm{H}$ 0.074 & $p_\mathrm{H}$ 0.042 \\
+\addlinespace
+F $-$ A & +0.001 & +0.001 & +1.2 \\
+(full model) & ($-$0.004 to +0.005) & ($-$0.004 to +0.007) & ($-$1.0 to +3.7) \\
+ & $p_\mathrm{H}$ 0.870 & $p_\mathrm{H}$ 1.000 & $p_\mathrm{H}$ 1.000 \\
+\addlinespace
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize Mean paired per-image difference on the official test set (seed-averaged); 95\% bootstrap CI (2,000 resamples); $p_\mathrm{H}$, two-sided Wilcoxon signed-rank test, Holm-adjusted over the six contrasts within each metric; $^{*}p_\mathrm{H}<0.05$. Negative $\Delta$HD95 is better.\par}

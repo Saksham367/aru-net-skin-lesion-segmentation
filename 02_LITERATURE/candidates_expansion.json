@@ -1,0 +1,7 @@
+[
+ {"key": "lakshminarayanan2017ensembles", "q": "Simple and scalable predictive uncertainty estimation using deep ensembles", "year": 2017, "dblp": true},
+ {"key": "kamnitsas2018ensembles", "q": "Ensembles of multiple models and architectures for robust brain tumour segmentation", "year": 2018, "doi": "10.1007/978-3-319-75238-9_38"},
+ {"key": "mehrtash2020confidence", "q": "Confidence calibration and predictive uncertainty estimation for deep medical image segmentation", "year": 2020, "doi": "10.1109/TMI.2020.3006437"},
+ {"key": "jungo2019uncertainty", "q": "Assessing reliability and challenges of uncertainty estimations for medical image segmentation", "year": 2019, "doi": "10.1007/978-3-030-32245-8_6"},
+ {"key": "bland1986agreement", "q": "Statistical methods for assessing agreement between two methods of clinical measurement", "year": 1986, "doi": "10.1016/S0140-6736(86)90837-8"}
+]

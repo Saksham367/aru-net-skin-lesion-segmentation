@@ -1,0 +1,60 @@
+===============================================================================
+PAPER 06 - SUBMISSION TARGETS (SCI / SCIE JOURNALS)
+===============================================================================
+Title : Which components of an attention residual U-Net matter for skin-lesion
+        segmentation? A controlled ablation on ISIC 2016 with boundary metrics,
+        robustness, error and attention-gate analyses
+Type  : Original article (medical image segmentation; ablation / benchmark study)
+Authors: Amit Kumar Gupta, Ruchi Rani Garg, Saksham Agarwal,
+         Nripendra Narayan Das* (corresponding: nripendranarayan.das@jaipur.manipal.edu)
+Files : FINAL_PAPER_06.pdf, FINAL_PAPER_06.docx, FINAL_PAPER_06_main.tex,
+        FINAL_PAPER_06_LaTeX.zip (Overleaf-ready, Springer Nature sn-jnl), LATEX_src/
+
+IMPORTANT: verify current indexing in the Clarivate Master Journal List
+(https://mjl.clarivate.com) and the journal's submission guidelines, APC and word
+limits on the day of submission. Submit to ONE journal at a time.
+
+-------------------------------------------------------------------------------
+1. PRIMARY TARGET
+-------------------------------------------------------------------------------
+Medical & Biological Engineering & Computing (Springer; IFMBE journal; SCIE)
+  Why    : medical image analysis methods and their rigorous evaluation.
+  Format : Springer Nature sn-jnl LaTeX (used here) or Word; numbered refs;
+           unstructured abstract <= 250 words - this manuscript: about 240 words;
+           6 keywords. Graphical abstract is optional (check guidelines).
+  Portal : Springer Editorial Manager (link on the journal home page)
+  Upload : PDF/LaTeX zip, cover letter (12_SUBMISSION/COVER_LETTER.docx),
+           title page (12_SUBMISSION/TITLE_PAGE.docx)
+
+-------------------------------------------------------------------------------
+2. BACKUP JOURNALS (in recommended order)
+-------------------------------------------------------------------------------
+2.1 Biomedical Signal Processing and Control (Elsevier; SCIE)
+    Segmentation methods and evaluation; elsarticle; highlights.
+2.2 Computers in Biology and Medicine (Elsevier; SCIE)
+2.3 BMC Medical Imaging (BMC; SCIE; open access, APC)
+    Accepts benchmark and negative-result studies.
+2.4 Journal of Imaging Informatics in Medicine (Springer; SCIE)
+    (also the target of Paper 03 - avoid simultaneous submission)
+2.5 Physical and Engineering Sciences in Medicine (Springer; SCIE)
+2.6 IEEE Access (IEEE; SCIE; open access, APC) - IEEE template
+2.7 Scientific Reports (Nature Portfolio; SCIE; open access, APC)
+
+-------------------------------------------------------------------------------
+3. JOURNALS USED BY OTHER PAPERS IN THIS SERIES (avoid parallel submissions)
+-------------------------------------------------------------------------------
+01 J Biomed Inform | 02 Front Med | 03 J Imaging Inform Med | 04 Skin Res Technol |
+05 CMPB | 07 Wireless Networks | 08 Comput Commun | 09 Telecommun Syst
+
+-------------------------------------------------------------------------------
+4. BEFORE SUBMITTING - AUTHOR ACTIONS
+-------------------------------------------------------------------------------
+[x] Authors and affiliations inserted (Gupta, Garg, Agarwal, Das*) - verify spelling
+[ ] Add ORCID iDs; confirm CRediT roles, funding and competing interests
+[ ] Add repository URL/DOI for code and per-image results
+[ ] Edit the AI-tools statement to reflect actual use
+[ ] Cite the ISIC 2016 licence (CC BY-NC) in the data availability statement (done)
+[ ] State in the cover letter that the study evaluates dermoscopic lesions only
+    (no psoriasis/eczema segmentation claim)
+[ ] Suggest 3-5 reviewers without conflicts
+===============================================================================

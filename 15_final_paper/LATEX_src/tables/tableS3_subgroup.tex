@@ -1,0 +1,24 @@
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llcccccc@{}}
+\toprule
+Model & Metric & \multicolumn{3}{c}{size tertile} & \multicolumn{3}{c}{contrast tertile} \\
+ & & small & medium & large & low & medium & high \\
+\midrule
+A U-Net & Dice & 0.848 & 0.907 & 0.921 & 0.867 & 0.895 & 0.914 \\
+ & HD95 & 32.9 & 26.0 & 33.7 & 36.9 & 31.4 & 24.4 \\
+B Res. U-Net & Dice & 0.849 & 0.906 & 0.925 & 0.868 & 0.898 & 0.913 \\
+ & HD95 & 30.9 & 27.7 & 32.8 & 34.8 & 31.2 & 25.2 \\
+C Att. U-Net & Dice & 0.850 & 0.909 & 0.925 & 0.869 & 0.900 & 0.915 \\
+ & HD95 & 32.6 & 26.2 & 32.7 & 35.5 & 31.0 & 24.9 \\
+D ARU-Net & Dice & 0.846 & 0.908 & 0.923 & 0.867 & 0.895 & 0.914 \\
+ & HD95 & 33.3 & 26.4 & 33.8 & 35.3 & 32.8 & 25.5 \\
+E ARU-Net+RD & Dice & 0.851 & 0.906 & 0.923 & 0.868 & 0.899 & 0.914 \\
+ & HD95 & 32.3 & 27.7 & 33.0 & 35.0 & 31.1 & 27.0 \\
+F E+Focal-Dice & Dice & 0.852 & 0.906 & 0.920 & 0.865 & 0.899 & 0.914 \\
+ & HD95 & 34.3 & 26.9 & 34.9 & 36.8 & 31.8 & 27.6 \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize Tertiles of the ground-truth lesion area fraction and of the lesion--skin lightness contrast (CIE $L^*$) of the test images (n per tertile: 127, 126, 126).\par}

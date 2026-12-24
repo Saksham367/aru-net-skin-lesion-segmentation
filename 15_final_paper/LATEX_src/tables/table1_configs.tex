@@ -1,0 +1,13 @@
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llllll@{}}
+\toprule
+ & Model & Encoder & Decoder & Attention & Loss \\
+\midrule
+A & U-Net & plain & plain & no & BCE + Dice \\
+B & Residual U-Net & residual & residual & no & BCE + Dice \\
+C & Attention U-Net & plain & plain & yes & BCE + Dice \\
+D & ARU-Net & residual & plain & yes & BCE + Dice \\
+E & ARU-Net + residual decoder & residual & residual & yes & BCE + Dice \\
+F & E + Focal-Dice loss & residual & residual & yes & focal + Dice (0.5 each) \\
+\bottomrule
+\end{tabular*}

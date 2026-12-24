@@ -1,0 +1,23 @@
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccc@{}}
+\toprule
+Model & Precision & Recall & Specificity & ASSD (px) \\
+\midrule
+A U-Net & 0.902 & 0.913 & 0.961 & 12.4 \\
+ & (0.886--0.918) & (0.902--0.923) & (0.952--0.969) & (10.8--14.1) \\
+B Res. U-Net & 0.897 & 0.919 & 0.956 & 12.1 \\
+ & (0.882--0.913) & (0.908--0.929) & (0.947--0.965) & (10.5--13.8) \\
+C Att. U-Net & 0.901 & 0.920 & 0.957 & 11.9 \\
+ & (0.886--0.916) & (0.910--0.930) & (0.948--0.965) & (10.3--13.7) \\
+D ARU-Net & 0.899 & 0.917 & 0.958 & 12.2 \\
+ & (0.884--0.914) & (0.907--0.928) & (0.948--0.966) & (10.6--13.9) \\
+E ARU-Net+RD & 0.903 & 0.913 & 0.959 & 12.8 \\
+ & (0.887--0.919) & (0.901--0.924) & (0.950--0.968) & (10.7--15.5) \\
+F E+Focal-Dice & 0.903 & 0.912 & 0.961 & 13.0 \\
+ & (0.888--0.918) & (0.901--0.922) & (0.953--0.969) & (10.9--15.7) \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize Official ISIC 2016 test set (379 images); per-image metrics at stored resolution, averaged over two seeds; 95\% image-bootstrap CI (second row). ASSD in pixels of the stored masks (longer side 512).\par}

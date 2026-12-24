@@ -1,0 +1,31 @@
+| Key | Status | Registry | DOI / URL | Registry title | Venue, year | Title match |
+|---|---|---|---|---|---|---|
+| ronneberger2015unet | VERIFIED | Crossref | https://doi.org/10.1007/978-3-319-24574-4_28 | U-Net: Convolutional Networks for Biomedical Image Segmentation | Lecture Notes in Computer Science 2015 | 1.00 |
+| oktay2018attention | VERIFIED | OpenAlex (venue per proceedings record) | https://doi.org/10.48550/arxiv.1804.03999 | Attention U-Net: Learning Where to Look for the Pancreas | Medical Imaging with Deep Learning (MIDL) 2018 | 1.00 |
+| zhang2018resunet | VERIFIED | Crossref | https://doi.org/10.1109/lgrs.2018.2802944 | Road Extraction by Deep Residual U-Net | IEEE Geoscience and Remote Sensing Letters 2018 | 1.00 |
+| he2016resnet | VERIFIED | Crossref | https://doi.org/10.1109/cvpr.2016.90 | Deep Residual Learning for Image Recognition | 2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR) 2016 | 1.00 |
+| alom2019r2unet | VERIFIED | Crossref | https://doi.org/10.1117/1.jmi.6.1.014006 | Recurrent residual U-Net for medical image segmentation | Journal of Medical Imaging 2019 | 1.00 |
+| gutman2016isic | VERIFIED | OpenAlex (venue per proceedings record) | https://doi.org/10.48550/arxiv.1605.01397 | Skin Lesion Analysis toward Melanoma Detection: A Challenge at the International Symposium on Biomedical Imaging (ISBI) 2016, hosted by the International Skin Imaging Collaboration (ISIC) | arXiv preprint arXiv:1605.01397 2016 | 1.00 |
+| codella2018isic | VERIFIED | Crossref | https://doi.org/10.1109/isbi.2018.8363547 | Skin lesion analysis toward melanoma detection: A challenge at the 2017 International symposium on biomedical imaging (ISBI), hosted by the international skin imaging collaboration (ISIC) | 2018 IEEE 15th International Symposium on Biomedical Imaging (ISBI 2018) 2018 | 1.00 |
+| milletari2016vnet | VERIFIED | Crossref | https://doi.org/10.1109/3dv.2016.79 | V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation | 2016 Fourth International Conference on 3D Vision (3DV) 2016 | 1.00 |
+| lin2017focal | VERIFIED | Crossref | https://doi.org/10.1109/iccv.2017.324 | Focal Loss for Dense Object Detection | 2017 IEEE International Conference on Computer Vision (ICCV) 2017 | 1.00 |
+| maierhein2024metrics | VERIFIED | Crossref | https://doi.org/10.1038/s41592-023-02151-z | Metrics reloaded: recommendations for image analysis validation | Nature Methods 2024 | 1.00 |
+| taha2015metrics | VERIFIED | Crossref | https://doi.org/10.1186/s12880-015-0068-x | Metrics for evaluating 3D medical image segmentation: analysis, selection, and tool | BMC Medical Imaging 2015 | 1.00 |
+| isensee2021nnunet | VERIFIED | Crossref | https://doi.org/10.1038/s41592-020-01008-z | nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation | Nature Methods 2020 | 1.00 |
+| mirikharaji2023survey | VERIFIED | Crossref | https://doi.org/10.1016/j.media.2023.102863 | A survey on deep learning for skin lesion segmentation | Medical Image Analysis 2023 | 1.00 |
+| yuan2017jaccard | VERIFIED | Crossref | https://doi.org/10.1109/tmi.2017.2695227 | Automatic Skin Lesion Segmentation Using Deep Fully Convolutional Networks With Jaccard Distance | IEEE Transactions on Medical Imaging 2017 | 1.00 |
+| bevcevic2024skincolor | VERIFIED | Crossref | https://doi.org/10.1016/j.cmpb.2024.108044 | Understanding skin color bias in deep learning-based skin lesion segmentation | Computer Methods and Programs in Biomedicine 2024 | 1.00 |
+| varoquaux2022failures | VERIFIED | Crossref | https://doi.org/10.1038/s41746-022-00592-y | Machine learning for medical imaging: methodological failures and recommendations for the future | npj Digital Medicine 2022 | 1.00 |
+| hendrycks2019robustness | VERIFIED | OpenAlex (venue per proceedings record) | https://doi.org/10.48550/arxiv.1903.12261 | Benchmarking Neural Network Robustness to Common Corruptions and Perturbations | International Conference on Learning Representations (ICLR) 2019 | 1.00 |
+| loshchilov2019adamw | VERIFIED | OpenAlex (venue per proceedings record) | https://doi.org/10.48550/arxiv.1711.05101 | Decoupled Weight Decay Regularization | International Conference on Learning Representations (ICLR) 2019 | 0.85 |
+| wilcoxon1945 | VERIFIED | Crossref | https://doi.org/10.2307/3001968 | Individual Comparisons by Ranking Methods | Biometrics Bulletin 1945 | 1.00 |
+| holm1979 | VERIFIED | OpenAlex | https://doi.org/10.2307/4615733 | A Simple Sequentially Rejective Multiple Test Procedure | Scandinavian Journal of Statistics 1979 | 1.00 |
+| efron1979bootstrap | VERIFIED | Crossref | https://doi.org/10.1214/aos/1176344552 | Bootstrap Methods: Another Look at the Jackknife | The Annals of Statistics 1979 | 1.00 |
+| paszke2019pytorch | VERIFIED | OpenAlex (venue per proceedings record) | https://doi.org/10.48550/arxiv.1912.01703 | PyTorch: An Imperative Style, High-Performance Deep Learning Library | Advances in Neural Information Processing Systems (NeurIPS) 2019 | 1.00 |
+| vanderwalt2014skimage | VERIFIED | Crossref | https://doi.org/10.7717/peerj.453 | scikit-image: image processing in Python | PeerJ 2014 | 1.00 |
+| dash2019psorseg | VERIFIED | Crossref | https://doi.org/10.1016/j.bspc.2019.04.002 | PsLSNet: Automated psoriasis skin lesion segmentation using modified U-Net-based fully convolutional network | Biomedical Signal Processing and Control 2019 | 1.00 |
+| fredriksson1978pasi | VERIFIED | Crossref | https://doi.org/10.1159/000250839 | Severe Psoriasis – Oral Therapy with a New Retinoid | Dermatologica 2009 | 0.98 |
+| griffiths2021psoriasis | VERIFIED | Crossref | https://doi.org/10.1016/s0140-6736(20)32549-6 | Psoriasis | The Lancet 2021 | 1.00 |
+| langan2020ad | VERIFIED | Crossref | https://doi.org/10.1016/s0140-6736(20)31286-1 | Atopic dermatitis | The Lancet 2020 | 1.00 |
+| hanifin2001easi | VERIFIED | Crossref | https://doi.org/10.1034/j.1600-0625.2001.100102.x | The eczema area and severity index (EASI): assessment of reliability in atopic dermatitis | Experimental Dermatology 2001 | 1.00 |
+- fredriksson1978pasi: Crossref 'issued' is the 2009 online re-publication; original publication Dermatologica (1978), pp. 238-244; year set to 1978 by hand.

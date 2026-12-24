@@ -1,0 +1,250 @@
+\relax 
+\bibstyle{sn-vancouver-num}
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\Newlabel{1}{1}
+\Newlabel{2}{2}
+\Newlabel{3}{3}
+\Newlabel{4}{4}
+\citation{fredriksson1978pasi,hanifin2001easi,griffiths2021psoriasis,langan2020ad}
+\citation{long2015fcn}
+\citation{ronneberger2015unet}
+\citation{lecun2015deep}
+\citation{mirikharaji2023survey,yuan2017jaccard}
+\citation{he2016resnet,zhang2018resunet,alom2019r2unet}
+\citation{oktay2018attention,schlemper2019attentiongated}
+\citation{milletari2016vnet,lin2017focal}
+\citation{isensee2021nnunet}
+\citation{bouthillier2021variance}
+\citation{maierhein2024metrics,reinke2024pitfalls,taha2015metrics}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{2}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{2}{Introduction}{section.1}{}}
+\citation{long2015fcn}
+\citation{ronneberger2015unet}
+\citation{zhang2018resunet}
+\citation{alom2019r2unet}
+\citation{zhou2018unetpp}
+\citation{chen2021transunet}
+\citation{isensee2021nnunet}
+\citation{ioffe2015bn}
+\citation{he2016resnet}
+\citation{jetley2018learn}
+\citation{oktay2018attention}
+\citation{schlemper2019attentiongated}
+\citation{gutman2016isic,codella2018isic}
+\citation{tschandl2018ham}
+\citation{mirikharaji2023survey}
+\citation{yuan2017jaccard}
+\citation{milletari2016vnet,lin2017focal}
+\citation{kervadec2019boundary}
+\citation{taha2015metrics,maierhein2024metrics,reinke2024pitfalls}
+\citation{kapoor2023leakage,varoquaux2022failures}
+\citation{bevcevic2024skincolor}
+\@writefile{toc}{\contentsline {paragraph}{Contributions}{3}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related work}{3}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{3}{Related work}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Encoder--decoder segmentation}{3}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Attention in segmentation networks}{3}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Skin-lesion segmentation and evaluation}{3}{subsection.2.3}\protected@file@percent }
+\citation{lakshminarayanan2017ensembles}
+\citation{kamnitsas2018ensembles}
+\citation{isensee2021nnunet}
+\citation{mehrtash2020confidence,jungo2019uncertainty}
+\citation{bland1986agreement}
+\citation{gutman2016isic}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Ensembles, post-processing and uncertainty}{4}{subsection.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Research gap}{4}{section.3}\protected@file@percent }
+\newlabel{sec:gap}{{3}{4}{Research gap}{section.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Research gaps in the evaluation of U-Net variants for skin-lesion segmentation, and how this study addresses them.}}{4}{table.1}\protected@file@percent }
+\newlabel{tab:gap}{{1}{4}{Research gaps in the evaluation of U-Net variants for skin-lesion segmentation, and how this study addresses them}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Research questions and hypotheses}{4}{section.4}\protected@file@percent }
+\newlabel{sec:rq}{{4}{4}{Research questions and hypotheses}{section.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Pre-specified hypotheses (draft claims) and outcomes on the official test set.}}{5}{table.2}\protected@file@percent }
+\newlabel{tab:hyp}{{2}{5}{Pre-specified hypotheses (draft claims) and outcomes on the official test set}{table.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Dataset}{5}{section.5}\protected@file@percent }
+\newlabel{sec:data}{{5}{5}{Dataset}{section.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Data preprocessing}{5}{section.6}\protected@file@percent }
+\newlabel{sec:prep}{{6}{5}{Data preprocessing}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Near-duplicate audit}{5}{subsection.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Resizing and normalisation}{5}{subsection.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Proposed methodology}{5}{section.7}\protected@file@percent }
+\newlabel{sec:method}{{7}{5}{Proposed methodology}{section.7}{}}
+\citation{he2016resnet,zhang2018resunet}
+\citation{oktay2018attention}
+\citation{loshchilov2019adamw}
+\citation{milletari2016vnet}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Study design. All six models share the split, recipe and threshold rule; the official test set is used only for evaluation.}}{6}{figure.1}\protected@file@percent }
+\newlabel{fig:workflow}{{1}{6}{Study design. All six models share the split, recipe and threshold rule; the official test set is used only for evaluation}{figure.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Model architecture}{6}{section.8}\protected@file@percent }
+\newlabel{sec:arch}{{8}{6}{Model architecture}{section.8}{}}
+\newlabel{eq:res}{{1}{6}{Model architecture}{equation.1}{}}
+\newlabel{eq:gate}{{2}{6}{Model architecture}{equation.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Experimental setup}{6}{section.9}\protected@file@percent }
+\newlabel{sec:setup}{{9}{6}{Experimental setup}{section.9}{}}
+\citation{lin2017focal}
+\citation{paszke2019pytorch}
+\citation{isensee2021nnunet}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces Controlled ablation of the U-Net family on ISIC 2016}}{7}{algorithm.1}\protected@file@percent }
+\newlabel{alg:protocol}{{1}{7}{Proposed methodology}{algorithm.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces The ablation ladder. All models share the encoder--decoder topology, widths and training recipe.}}{7}{table.3}\protected@file@percent }
+\newlabel{tab:configs}{{3}{7}{The ablation ladder. All models share the encoder--decoder topology, widths and training recipe}{table.3}{}}
+\newlabel{eq:loss}{{3}{7}{Experimental setup}{equation.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Architecture of the U-Net family. Attention gates (AG) on the four skip connections are present in models C--F; residual blocks replace the plain blocks in the encoder (B, D--F) and decoder (B, E, F).}}{8}{figure.2}\protected@file@percent }
+\newlabel{fig:arch}{{2}{8}{Architecture of the U-Net family. Attention gates (AG) on the four skip connections are present in models C--F; residual blocks replace the plain blocks in the encoder (B, D--F) and decoder (B, E, F)}{figure.2}{}}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {2}{\ignorespaces Forward pass of the U-Net family with optional residual blocks and attention gates}}{8}{algorithm.2}\protected@file@percent }
+\newlabel{alg:forward}{{2}{8}{Model architecture}{algorithm.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {10}Baseline models}{8}{section.10}\protected@file@percent }
+\newlabel{sec:baselines}{{10}{8}{Baseline models}{section.10}{}}
+\citation{taha2015metrics,maierhein2024metrics}
+\citation{efron1979bootstrap}
+\citation{wilcoxon1945}
+\citation{holm1979}
+\citation{hendrycks2019robustness}
+\citation{vanderwalt2014skimage}
+\citation{bland1986agreement}
+\@writefile{toc}{\contentsline {section}{\numberline {11}Evaluation metrics}{9}{section.11}\protected@file@percent }
+\newlabel{sec:metrics}{{11}{9}{Evaluation metrics}{section.11}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {12}Results}{9}{section.12}\protected@file@percent }
+\newlabel{sec:results}{{12}{9}{Results}{section.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.1}Training}{9}{subsection.12.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.2}Overall performance}{10}{subsection.12.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Test-set performance and cost of the six models.}}{10}{table.4}\protected@file@percent }
+\newlabel{tab:metrics}{{4}{10}{Test-set performance and cost of the six models}{table.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Dice, IoU and HD95 on the official ISIC 2016 test set (379 images): mean of the seed-averaged per-image values with 95\% image-bootstrap intervals. A, U-Net; B, residual U-Net; C, attention U-Net; D, ARU-Net; E, ARU-Net with residual decoder; F, model E with Focal-Dice loss.}}{10}{figure.3}\protected@file@percent }
+\newlabel{fig:metrics}{{3}{10}{Dice, IoU and HD95 on the official ISIC 2016 test set (379 images): mean of the seed-averaged per-image values with 95\% image-bootstrap intervals. A, U-Net; B, residual U-Net; C, attention U-Net; D, ARU-Net; E, ARU-Net with residual decoder; F, model E with Focal-Dice loss}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.3}Pre-specified contrasts}{11}{subsection.12.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Pre-specified paired contrasts.}}{11}{table.5}\protected@file@percent }
+\newlabel{tab:contrasts}{{5}{11}{Pre-specified paired contrasts}{table.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.4}Robustness, lesion size and contrast}{12}{subsection.12.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Mean Dice by tertile of lesion area fraction and of lesion--skin lightness contrast (126--127 test images per tertile), and under test-time perturbations (Gaussian blur radius 1 and 2; JPEG quality 30 and 10; brightness $\times 0.7$ and $\times 1.3$; down- and up-sampling through $112\times 112$).}}{12}{figure.4}\protected@file@percent }
+\newlabel{fig:subgroups}{{4}{12}{Mean Dice by tertile of lesion area fraction and of lesion--skin lightness contrast (126--127 test images per tertile), and under test-time perturbations (Gaussian blur radius 1 and 2; JPEG quality 30 and 10; brightness $\times 0.7$ and $\times 1.3$; down- and up-sampling through $112\times 112$)}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.5}Cost}{12}{subsection.12.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.6}Seed variability}{12}{subsection.12.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {13}Ablation study}{13}{section.13}\protected@file@percent }
+\newlabel{sec:ablation}{{13}{13}{Ablation study}{section.13}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Ablation ladder: effect of each component on mean Dice and HD95 and its cost.}}{13}{table.6}\protected@file@percent }
+\newlabel{tab:ablation}{{6}{13}{Ablation ladder: effect of each component on mean Dice and HD95 and its cost}{table.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {14}Error analysis}{13}{section.14}\protected@file@percent }
+\newlabel{sec:error}{{14}{13}{Error analysis}{section.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {14.1}Failures shared by all models}{13}{subsection.14.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {14.2}Over- and under-segmentation by lesion size}{13}{subsection.14.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Best, median and worst test images for U-Net (by two-seed mean Dice), with the ground truth (white) and the seed-0 predictions (orange) of U-Net and attention U-Net. Dice values are for the seed-0 predictions shown.}}{14}{figure.5}\protected@file@percent }
+\newlabel{fig:examples}{{5}{14}{Best, median and worst test images for U-Net (by two-seed mean Dice), with the ground truth (white) and the seed-0 predictions (orange) of U-Net and attention U-Net. Dice values are for the seed-0 predictions shown}{figure.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Error decomposition by lesion-size tertile: mean precision, recall and share of over-segmented images (precision $<$ recall) for models A--F (seed-averaged per-image values).}}{14}{figure.6}\protected@file@percent }
+\newlabel{fig:errdec}{{6}{14}{Error decomposition by lesion-size tertile: mean precision, recall and share of over-segmented images (precision $<$ recall) for models A--F (seed-averaged per-image values)}{figure.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {15}Explainability: do attention gates attend to the lesion?}{15}{section.15}\protected@file@percent }
+\newlabel{sec:xai}{{15}{15}{Explainability: do attention gates attend to the lesion?}{section.15}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Attention-gate coefficients relative to the expert lesion mask (379 test images; seed-0 models). Gate 1 is the finest skip connection.}}{15}{table.7}\protected@file@percent }
+\newlabel{tab:attn}{{7}{15}{Attention-gate coefficients relative to the expert lesion mask (379 test images; seed-0 models). Gate 1 is the finest skip connection}{table.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {16}Exploratory analyses: thresholds, ensembling, post-processing, area and quality control}{15}{section.16}\protected@file@percent }
+\newlabel{sec:explore}{{16}{15}{Exploratory analyses: thresholds, ensembling, post-processing, area and quality control}{section.16}{}}
+\citation{bland1986agreement}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Attention-gate coefficients (0, dark, to 1, yellow) for three test images (median, 90th- and 15th-percentile Dice of attention U-Net). Attention U-Net (C) gates respond to texture throughout the image; the coarse gates of ARU-Net (D) outline the lesion.}}{16}{figure.7}\protected@file@percent }
+\newlabel{fig:gates}{{7}{16}{Attention-gate coefficients (0, dark, to 1, yellow) for three test images (median, 90th- and 15th-percentile Dice of attention U-Net). Attention U-Net (C) gates respond to texture throughout the image; the coarse gates of ARU-Net (D) outline the lesion}{figure.7}{}}
+\citation{mehrtash2020confidence,jungo2019uncertainty}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Exploratory analyses on the official test set (379 images). Single run, mean of the two single-seed runs; 2-seed ensemble, mean probability map of the two seeds; post-processed, largest connected component with holes filled (single runs); area error, median absolute relative error of the lesion area; LoA, 95\% limits of agreement of the predicted/expert area ratio; QC AUROC, detection of images with Dice $<$0.8 by the uncertain-pixel ratio.}}{17}{table.8}\protected@file@percent }
+\newlabel{tab:explore}{{8}{17}{Exploratory analyses on the official test set (379 images). Single run, mean of the two single-seed runs; 2-seed ensemble, mean probability map of the two seeds; post-processed, largest connected component with holes filled (single runs); area error, median absolute relative error of the lesion area; LoA, 95\% limits of agreement of the predicted/expert area ratio; QC AUROC, detection of images with Dice $<$0.8 by the uncertain-pixel ratio}{table.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {17}Implementation and code analysis}{17}{section.17}\protected@file@percent }
+\newlabel{sec:code}{{17}{17}{Implementation and code analysis}{section.17}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {1}Attention gate and configurable U-Net family (\texttt  {experiments/models.py}, abridged).}{17}{lstlisting.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Exploratory: agreement between predicted and expert lesion area (attention U-Net, seed-averaged areas). Left, predicted against expert area fraction (log scales; line of identity). Right, Bland--Altman plot of the log$_2$ area ratio against the mean log$_2$ area, with the mean bias and 95\% limits of agreement.}}{18}{figure.8}\protected@file@percent }
+\newlabel{fig:area}{{8}{18}{Exploratory: agreement between predicted and expert lesion area (attention U-Net, seed-averaged areas). Left, predicted against expert area fraction (log scales; line of identity). Right, Bland--Altman plot of the log$_2$ area ratio against the mean log$_2$ area, with the mean bias and 95\% limits of agreement}{figure.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Code modules and size (non-blank, non-comment Python lines).}}{18}{table.9}\protected@file@percent }
+\newlabel{tab:code}{{9}{18}{Code modules and size (non-blank, non-comment Python lines)}{table.9}{}}
+\citation{isensee2021nnunet}
+\citation{varoquaux2022failures,bouthillier2021variance}
+\citation{kervadec2019boundary}
+\citation{isensee2021nnunet,lakshminarayanan2017ensembles,kamnitsas2018ensembles}
+\@writefile{toc}{\contentsline {section}{\numberline {18}Discussion}{19}{section.18}\protected@file@percent }
+\newlabel{sec:discussion}{{18}{19}{Discussion}{section.18}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {18.1}Principal findings}{19}{subsection.18.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {18.2}Attention gates and interpretability}{19}{subsection.18.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {18.3}Where the remaining error lies}{19}{subsection.18.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {18.4}Cheaper levers than architecture}{19}{subsection.18.4}\protected@file@percent }
+\citation{yuan2017jaccard}
+\citation{isensee2021nnunet}
+\citation{mirikharaji2023survey}
+\citation{oktay2018attention}
+\citation{zhang2018resunet,alom2019r2unet}
+\citation{fredriksson1978pasi,hanifin2001easi}
+\citation{gutman2016isic,bevcevic2024skincolor}
+\citation{codella2018isic}
+\@writefile{toc}{\contentsline {subsection}{\numberline {18.5}Comparison with previous studies}{20}{subsection.18.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {18.6}Implications for area-based severity scoring}{20}{subsection.18.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {18.7}Recommendations}{20}{subsection.18.7}\protected@file@percent }
+\citation{dash2019psorseg}
+\@writefile{toc}{\contentsline {section}{\numberline {19}Limitations}{21}{section.19}\protected@file@percent }
+\newlabel{sec:limitations}{{19}{21}{Limitations}{section.19}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {20}Conclusion}{21}{section.20}\protected@file@percent }
+\newlabel{sec:conclusion}{{20}{21}{Conclusion}{section.20}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {21}Future work}{21}{section.21}\protected@file@percent }
+\newlabel{sec:future}{{21}{21}{Future work}{section.21}{}}
+\@writefile{toc}{\contentsline {subparagraph}{Acknowledgements}{21}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {A}Supplementary results}{22}{section.1.A}\protected@file@percent }
+\newlabel{app:supp}{{A}{22}{Supplementary results}{section.1.A}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {A1}{\ignorespaces Test-set performance excluding the three test images that duplicate training images.}}{22}{table.1}\protected@file@percent }
+\newlabel{tab:nodup}{{A1}{22}{Test-set performance excluding the three test images that duplicate training images}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Reproduction steps}{22}{section.1.B}\protected@file@percent }
+\newlabel{app:repro}{{B}{22}{Reproduction steps}{section.1.B}{}}
+\bibdata{references}
+\bibcite{fredriksson1978pasi}{{1}{1978}{{Fredriksson and Pettersson}}{{}}}
+\@writefile{lot}{\contentsline {table}{\numberline {A2}{\ignorespaces Mean Dice under test-time perturbations.}}{23}{table.2}\protected@file@percent }
+\newlabel{tab:robust}{{A2}{23}{Mean Dice under test-time perturbations}{table.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {A3}{\ignorespaces Dice and HD95 by lesion-size and contrast tertile.}}{23}{table.3}\protected@file@percent }
+\newlabel{tab:subgroup}{{A3}{23}{Dice and HD95 by lesion-size and contrast tertile}{table.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {A1}{\ignorespaces Validation Dice per epoch for all 12 runs.}}{23}{figure.1}\protected@file@percent }
+\newlabel{fig:training}{{A1}{23}{Validation Dice per epoch for all 12 runs}{figure.1}{}}
+\bibcite{hanifin2001easi}{{2}{2001}{{Hanifin et~al.}}{{}}}
+\bibcite{griffiths2021psoriasis}{{3}{2021}{{Griffiths et~al.}}{{}}}
+\bibcite{langan2020ad}{{4}{2020}{{Langan et~al.}}{{}}}
+\@writefile{lot}{\contentsline {table}{\numberline {A4}{\ignorespaces Validation-selected thresholds.}}{24}{table.4}\protected@file@percent }
+\newlabel{tab:thresh}{{A4}{24}{Validation-selected thresholds}{table.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {A5}{\ignorespaces Precision, recall, specificity and ASSD.}}{24}{table.5}\protected@file@percent }
+\newlabel{tab:other}{{A5}{24}{Precision, recall, specificity and ASSD}{table.5}{}}
+\bibcite{long2015fcn}{{5}{2015}{{Long et~al.}}{{}}}
+\bibcite{ronneberger2015unet}{{6}{2015}{{Ronneberger et~al.}}{{}}}
+\bibcite{lecun2015deep}{{7}{2015}{{LeCun et~al.}}{{}}}
+\@writefile{lot}{\contentsline {table}{\numberline {A6}{\ignorespaces Error decomposition by lesion-size tertile (seed-averaged per-image means; over-seg., share of images with precision $<$ recall).}}{25}{table.6}\protected@file@percent }
+\newlabel{tab:errdec}{{A6}{25}{Error decomposition by lesion-size tertile (seed-averaged per-image means; over-seg., share of images with precision $<$ recall)}{table.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {A7}{\ignorespaces Seed variability of mean Dice and per-image agreement between seeds.}}{25}{table.7}\protected@file@percent }
+\newlabel{tab:seeds}{{A7}{25}{Seed variability of mean Dice and per-image agreement between seeds}{table.7}{}}
+\bibcite{mirikharaji2023survey}{{8}{2023}{{Mirikharaji et~al.}}{{}}}
+\bibcite{yuan2017jaccard}{{9}{2017}{{Yuan et~al.}}{{}}}
+\bibcite{he2016resnet}{{10}{2016}{{He et~al.}}{{}}}
+\bibcite{zhang2018resunet}{{11}{2018}{{Zhang et~al.}}{{}}}
+\bibcite{alom2019r2unet}{{12}{2019}{{Alom et~al.}}{{}}}
+\bibcite{oktay2018attention}{{13}{2018}{{Oktay et~al.}}{{}}}
+\bibcite{schlemper2019attentiongated}{{14}{2019}{{Schlemper et~al.}}{{}}}
+\bibcite{milletari2016vnet}{{15}{2016}{{Milletari et~al.}}{{}}}
+\bibcite{lin2017focal}{{16}{2017}{{Lin et~al.}}{{}}}
+\bibcite{isensee2021nnunet}{{17}{2020}{{Isensee et~al.}}{{}}}
+\bibcite{bouthillier2021variance}{{18}{2021}{{Bouthillier et~al.}}{{}}}
+\bibcite{maierhein2024metrics}{{19}{2024}{{Maier-Hein et~al.}}{{}}}
+\bibcite{reinke2024pitfalls}{{20}{2024}{{Reinke et~al.}}{{}}}
+\bibcite{taha2015metrics}{{21}{2015}{{Taha and Hanbury}}{{}}}
+\bibcite{zhou2018unetpp}{{22}{2018}{{Zhou et~al.}}{{}}}
+\bibcite{chen2021transunet}{{23}{2021}{{Chen et~al.}}{{}}}
+\bibcite{ioffe2015bn}{{24}{2015}{{Ioffe and Szegedy}}{{}}}
+\bibcite{jetley2018learn}{{25}{2018}{{Jetley et~al.}}{{}}}
+\bibcite{gutman2016isic}{{26}{2016}{{Gutman et~al.}}{{}}}
+\bibcite{codella2018isic}{{27}{2018}{{Codella et~al.}}{{}}}
+\bibcite{tschandl2018ham}{{28}{2018}{{Tschandl et~al.}}{{}}}
+\bibcite{kervadec2019boundary}{{29}{2021}{{Kervadec et~al.}}{{}}}
+\bibcite{kapoor2023leakage}{{30}{2023}{{Kapoor and Narayanan}}{{}}}
+\bibcite{varoquaux2022failures}{{31}{2022}{{Varoquaux and Cheplygina}}{{}}}
+\bibcite{bevcevic2024skincolor}{{32}{2024}{{Ben{\v {c}}evi{\'c} et~al.}}{{}}}
+\bibcite{lakshminarayanan2017ensembles}{{33}{2016}{{Lakshminarayanan et~al.}}{{}}}
+\bibcite{kamnitsas2018ensembles}{{34}{2018}{{Kamnitsas et~al.}}{{}}}
+\bibcite{mehrtash2020confidence}{{35}{2020}{{Mehrtash et~al.}}{{}}}
+\bibcite{jungo2019uncertainty}{{36}{2019}{{Jungo and Reyes}}{{}}}
+\bibcite{bland1986agreement}{{37}{1986}{{Martin~Bland and Altman}}{{}}}
+\bibcite{loshchilov2019adamw}{{38}{2019}{{Loshchilov and Hutter}}{{}}}
+\bibcite{paszke2019pytorch}{{39}{2019}{{Paszke et~al.}}{{}}}
+\bibcite{efron1979bootstrap}{{40}{1979}{{Efron}}{{}}}
+\bibcite{wilcoxon1945}{{41}{1945}{{Wilcoxon}}{{}}}
+\bibcite{holm1979}{{42}{1979}{{Holm}}{{}}}
+\bibcite{hendrycks2019robustness}{{43}{2019}{{Hendrycks and Dietterich}}{{}}}
+\bibcite{vanderwalt2014skimage}{{44}{2014}{{{van der Walt} et~al.}}{{}}}
+\bibcite{dash2019psorseg}{{45}{2019}{{Dash et~al.}}{{}}}
+\gdef \@abspage@last{29}

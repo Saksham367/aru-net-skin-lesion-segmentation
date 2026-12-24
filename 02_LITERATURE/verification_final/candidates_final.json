@@ -1,0 +1,14 @@
+[
+ {"key":"long2015fcn","q":"Fully convolutional networks for semantic segmentation","year":2015},
+ {"key":"zhou2018unetpp","q":"UNet++: A nested U-Net architecture for medical image segmentation","year":2018},
+ {"key":"schlemper2019attentiongated","q":"Attention gated networks: Learning to leverage salient regions in medical images","year":2019},
+ {"key":"chen2021transunet","q":"TransUNet: Transformers make strong encoders for medical image segmentation","year":2021,"dblp":true},
+ {"key":"reinke2024pitfalls","q":"Understanding metric-related pitfalls in image analysis validation","year":2024},
+ {"key":"kervadec2019boundary","q":"Boundary loss for highly unbalanced segmentation","year":2019},
+ {"key":"tschandl2018ham","q":"The HAM10000 dataset, a large collection of multi-source dermatoscopic images of common pigmented skin lesions","year":2018},
+ {"key":"bouthillier2021variance","q":"Accounting for variance in machine learning benchmarks","year":2021,"dblp":true},
+ {"key":"kapoor2023leakage","q":"Leakage and the reproducibility crisis in machine-learning-based science","year":2023},
+ {"key":"lecun2015deep","q":"Deep learning","year":2015,"doi":"10.1038/nature14539"},
+ {"key":"ioffe2015bn","q":"Batch normalization: Accelerating deep network training by reducing internal covariate shift","year":2015,"dblp":true},
+ {"key":"jetley2018learn","q":"Learn to pay attention","year":2018,"dblp":true}
+]

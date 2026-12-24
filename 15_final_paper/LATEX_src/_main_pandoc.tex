@@ -1,0 +1,799 @@
+%% Final manuscript -- Paper 06 (ablation of an attention residual U-Net, ISIC 2016)
+%% Target journal: Medical & Biological Engineering & Computing (Springer Nature sn-jnl template), numbered references
+%% Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
+\documentclass[pdflatex,sn-vancouver-num]{sn-jnl}
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{array}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+\lstset{basicstyle=\ttfamily\scriptsize,frame=single,breaklines=true,columns=fullflexible,
+  keywordstyle=\color{blue!60!black}\bfseries,commentstyle=\color{gray},language=Python,
+  numbers=left,numberstyle=\tiny\color{gray},xleftmargin=1.5em,showstringspaces=false}
+\newcommand{\tabnote}[1]{\par\vspace{3pt}{\footnotesize\noindent #1\par}}
+
+\raggedbottom
+
+\begin{document}
+
+
+\title{Which components of an attention residual U-Net matter for skin-lesion segmentation? A controlled ablation on ISIC 2016 with boundary metrics, robustness, error and attention-gate analyses}
+\author{Amit Kumar Gupta\textsuperscript{1}, Ruchi Rani Garg\textsuperscript{2}, Saksham Agarwal\textsuperscript{3}, Nripendra Narayan Das\textsuperscript{4,*}}
+\date{\textsuperscript{1}Department of Computer Applications, Krishna Institute of Engineering \& Technology (KIET), Ghaziabad, Delhi-NCR, Uttar Pradesh, India. amitit29@gmail.com\\ \textsuperscript{2}Department of Applied Sciences, Meerut Institute of Engineering \& Technology, Delhi-Roorkee Highway, Bag pat Bypass Road, Meerut (U.P.) 250005, India. ruchi.garg@miet.ac.in\\ \textsuperscript{3}Department of Computer Science and Engineering, Indian Institute of Technology Patna, India. agarwalsaksham410@gmail.com\\ \textsuperscript{4}Department of Information Technology, Manipal University Jaipur, 303007, Rajasthan, India\\ \textsuperscript{*}Corresponding Author Email: nripendranarayan.das@jaipur.manipal.edu}
+\maketitle
+\begin{abstract}
+Attention gates and residual blocks are routinely added to U-Net for skin-lesion segmentation, but their gains are rarely tested under controlled conditions. After a near-duplicate audit, we trained the six models of an ablation ladder on ISIC 2016 Part 1 (900 training images), from U-Net to an attention residual U-Net (ARU-Net) with a residual decoder and a Focal-Dice loss, with one recipe and two seeds. On the official test set (379 images) we measured Dice, IoU and boundary distances with validation-selected thresholds, tested six pre-specified paired contrasts, and analysed perturbations, lesion size and contrast, errors, attention-gate maps and CPU latency. Mean Dice ranged only from 0.892 to 0.895. Attention gates gave the only consistent gain (Dice +0.003, 95\% CI 0.000 to +0.005). Residual blocks, a residual decoder and the Focal-Dice loss gave none, and the loss worsened HD95 by 1.0 pixel. The full model did not differ from U-Net but was 18\% slower. Lesion size and contrast changed Dice by 0.05--0.07, more than ten times any architectural effect; small lesions were over-segmented by every model. The attention coefficients of attention U-Net were not lesion-selective (pixel AUROC 0.41--0.52), whereas the coarse gates of ARU-Net were (0.88--0.93) without improving segmentation. On this benchmark, a plain U-Net trained with a sound recipe matched its attention residual variants. Gains claimed for new U-Net variants should be verified under a shared recipe, with several seeds and boundary metrics.
+\end{abstract}
+\noindent\textbf{Keywords:} Skin lesion segmentation, U-Net, Attention gates, Residual learning, Ablation study, Dermoscopy
+
+
+% ===========================================================================
+\section{Introduction}\label{sec:intro}
+
+Segmenting a skin lesion from its surroundings is a building block of automated dermatology. It is needed to measure lesion size, track change over time and compute region-based features; for inflammatory diseases such as psoriasis and eczema, affected area is part of standard severity scores \cite{fredriksson1978pasi,hanifin2001easi,griffiths2021psoriasis,langan2020ad}. Since fully convolutional networks \cite{long2015fcn} and U-Net \cite{ronneberger2015unet}, encoder--decoder networks have dominated medical image segmentation \cite{lecun2015deep}, and many variants have been proposed for dermoscopic lesions \cite{mirikharaji2023survey,yuan2017jaccard}. Two of the most common modifications are residual blocks, which ease the optimisation of deeper encoders \cite{he2016resnet,zhang2018resunet,alom2019r2unet}, and additive attention gates on the skip connections, which are meant to suppress irrelevant encoder features \cite{oktay2018attention,schlemper2019attentiongated}. Their combination, often called an attention residual U-Net (ARU-Net), is frequently trained with Dice- or focal-based losses for the foreground--background imbalance \cite{milletari2016vnet,lin2017focal}.
+
+Reported gains of such variants are hard to interpret. Each new model is usually compared with a U-Net trained with a different recipe, on a different split or for a different number of epochs, and results come from a single run with a single overlap metric. A well-tuned plain U-Net is a strong baseline that is hard to beat \cite{isensee2021nnunet}; benchmark differences are often within the variance due to seeds and data splits \cite{bouthillier2021variance}; and overlap metrics do not capture boundary errors, which matter for area measurement \cite{maierhein2024metrics,reinke2024pitfalls,taha2015metrics}.
+
+The source draft of this study proposed an ARU-Net for psoriasis and eczema segmentation and reported a Dice of 89.5\% against about 82\% for U-Net, without data, code or pixel annotations. No public psoriasis or eczema dataset with lesion masks was available to us. We therefore studied the question that can be answered with public data: on a standard dermoscopic benchmark with an official held-out test set, which components of an ARU-Net improve segmentation when everything else is held constant---and do the attention gates actually attend to the lesion?
+
+\paragraph{Contributions} This work makes six contributions:
+\begin{enumerate}
+\item \textbf{Controlled ablation ladder:} six models from U-Net to ARU-Net with Focal-Dice loss, trained with one recipe and two seeds, with validation-only threshold selection and six pre-specified, multiplicity-corrected paired contrasts on the official test set.
+\item \textbf{Boundary and subgroup evaluation:} overlap and boundary metrics, seven acquisition perturbations, and lesion-size and contrast tertiles.
+\item \textbf{Error analysis:} failure overlap across models and a decomposition into over- and under-segmentation by lesion size.
+\item \textbf{Attention-gate interpretability:} a quantitative test of whether attention coefficients are lesion-selective, showing that the gates of attention U-Net are not.
+\item \textbf{Cost and reproducibility:} measured parameters, operations and CPU latency, a near-duplicate audit of ISIC 2016, and a fully scripted pipeline.
+\item \textbf{Perspective on effect sizes (exploratory):} threshold sensitivity, seed ensembling, post-processing, lesion-area agreement and uncertainty-based quality control, which show that these routine choices change the results more than any architectural component.
+\end{enumerate}
+
+% ===========================================================================
+\section{Related work}\label{sec:related}
+
+\subsection{Encoder--decoder segmentation}
+Fully convolutional networks replaced fully connected layers with convolutions to produce dense predictions \cite{long2015fcn}. U-Net added symmetric skip connections between encoder and decoder and became the default architecture for biomedical segmentation \cite{ronneberger2015unet}. Variants include residual U-Nets \cite{zhang2018resunet}, recurrent residual U-Nets \cite{alom2019r2unet}, nested skip pathways (UNet++) \cite{zhou2018unetpp} and transformer encoders (TransUNet) \cite{chen2021transunet}. nnU-Net showed that a carefully configured plain U-Net matches or outperforms most specialised variants across many datasets \cite{isensee2021nnunet}. Batch normalisation \cite{ioffe2015bn} and residual learning \cite{he2016resnet} are standard components.
+
+\subsection{Attention in segmentation networks}
+Trainable attention can re-weight intermediate features by their relevance to the task \cite{jetley2018learn}. Attention U-Net introduced additive attention gates on the skip connections, conditioned on the coarser decoder signal \cite{oktay2018attention}, and attention-gated networks extended the idea to classification and localisation in medical images \cite{schlemper2019attentiongated}. Attention coefficients are often shown as evidence that the network focuses on the target structure, but they are rarely evaluated quantitatively against ground truth.
+
+\subsection{Skin-lesion segmentation and evaluation}
+The ISIC challenges provided public dermoscopic images with expert masks \cite{gutman2016isic,codella2018isic}, alongside classification datasets such as HAM10000 \cite{tschandl2018ham}; a survey reviews the many deep architectures proposed for skin-lesion segmentation \cite{mirikharaji2023survey}. Leading ISIC 2016 entries used deep fully convolutional networks with Jaccard-distance losses \cite{yuan2017jaccard}. Dice- and focal-type losses address class imbalance \cite{milletari2016vnet,lin2017focal}, and boundary losses target contour accuracy \cite{kervadec2019boundary}. Metric recommendations stress complementing overlap with boundary metrics such as the 95th-percentile Hausdorff distance \cite{taha2015metrics,maierhein2024metrics,reinke2024pitfalls}. Data leakage and evaluation choices can produce spurious gains \cite{kapoor2023leakage,varoquaux2022failures}, and ISIC images are mostly of light skin \cite{bevcevic2024skincolor}.
+
+% ===========================================================================
+\subsection{Ensembles, post-processing and uncertainty}
+Averaging the predictions of several independently trained networks is a simple and robust way to improve accuracy and uncertainty estimates \cite{lakshminarayanan2017ensembles}, and ensembles of models and architectures won several medical segmentation challenges \cite{kamnitsas2018ensembles}. nnU-Net combines five-fold ensembling with connected-component post-processing chosen on validation data \cite{isensee2021nnunet}. Voxel-wise uncertainty from ensembles or dropout has been used to detect segmentation failures, although its reliability varies \cite{mehrtash2020confidence,jungo2019uncertainty}. When segmentation serves measurement, agreement with the reference should be assessed with Bland--Altman limits of agreement rather than correlation alone \cite{bland1986agreement}.
+
+\section{Research gap}\label{sec:gap}
+
+\begin{table}[htbp]
+\caption{\textbf{Table 1.} Research gaps in the evaluation of U-Net variants for skin-lesion segmentation, and how this study addresses them.}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}p{2.9cm}p{4.2cm}p{4.9cm}@{}}
+\toprule
+Gap & Common practice & This study \\
+\midrule
+Recipe confound & Variant and baseline trained differently & One recipe, split, schedule and threshold rule for all six models \\
+Single run & One seed & Two seeds; seed spread reported \\
+Component isolation & Full model vs U-Net & Six-step ladder; six pre-specified contrasts \\
+Metrics & Dice or IoU only & Dice, IoU, HD95, ASSD; validation-selected thresholds \\
+Leakage & Not checked & Near-duplicate audit with a dermoscopy-appropriate hash \\
+Attention claims & Qualitative coefficient maps & Pixel AUROC of gate coefficients against expert masks \\
+Robustness and subgroups & Not reported & Seven perturbations; lesion size and contrast tertiles \\
+Cost & Parameter counts only & GMAC and measured CPU latency \\
+\botrule
+\end{tabular*}
+\end{table}
+
+% ===========================================================================
+\section{Research questions and hypotheses}\label{sec:rq}
+
+\begin{itemize}
+\item \textbf{RQ1} Do residual blocks, attention gates, a residual decoder or a Focal-Dice loss improve U-Net under a shared recipe?
+\item \textbf{RQ2} Does the complete ARU-Net improve on U-Net in overlap and boundary accuracy, and at what cost?
+\item \textbf{RQ3} How do lesion size, contrast and acquisition perturbations affect the models?
+\item \textbf{RQ4} Where do the remaining errors come from, and do attention gates focus on the lesion?
+\end{itemize}
+
+\begin{table}[htbp]
+\caption{\textbf{Table 2.} Pre-specified hypotheses (draft claims) and outcomes on the official test set.}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lp{4.6cm}p{6.2cm}@{}}
+\toprule
+ & Hypothesis & Outcome \\
+\midrule
+H1 & Residual blocks improve U-Net (B$-$A) & Not supported: Dice $+0.001$ ($-0.002$ to $+0.004$) \\
+H2 & Attention gates improve U-Net (C$-$A) & Supported but negligible: Dice $+0.003$, IoU $+0.005$ ($p_\mathrm{H}=0.001$) \\
+H3 & ARU-Net improves U-Net (D$-$A) & Not supported: Dice $0.000$ \\
+H4 & A residual decoder improves ARU-Net (E$-$D) & Rank test significant; mean Dice $+0.001$, CI includes 0 \\
+H5 & Focal-Dice loss improves E (F$-$E) & Not supported; HD95 worse by 1.0 px ($p_\mathrm{H}=0.042$) \\
+H6 & The full model improves U-Net by several Dice points (F$-$A) & Not supported: $+0.001$ ($-0.004$ to $+0.005$); 18\% slower \\
+\botrule
+\end{tabular*}
+\end{table}
+
+% ===========================================================================
+\section{Dataset}\label{sec:data}
+
+We used ISIC 2016 Part 1 \cite{gutman2016isic}, which has 900 training and 379 test dermoscopic images, each with an expert binary lesion mask. The official test set was used only for the final evaluation. The training images were split 80/20 into training (720) and validation (180) images with a fixed seed. The median lesion fraction of the test images was 0.235 (interquartile range 0.114--0.390). Most test masks were stored at $512\times384$ pixels (267 of 379), the rest at other aspect ratios with a longer side of 512 pixels.
+
+% ===========================================================================
+\section{Data preprocessing}\label{sec:prep}
+
+\subsection{Near-duplicate audit}
+To check for leakage, we compared all images with a 256-bit difference hash (Hamming distance $\le$10) and a pixel-correlation check. The common 64-bit hash with a threshold of 4 was too permissive for dermoscopy: it flagged 322 train--test pairs, almost all spurious, because dermoscopic images share a central lesion and a dark vignette. Two near-duplicate training pairs were kept on the same side of the training/validation split. Three test images were near-identical copies of training images; the main analysis keeps the official split, and a sensitivity analysis excludes these three images.
+
+\subsection{Resizing and normalisation}
+For training, images were resized to $192\times192$ pixels and normalised with ImageNet statistics; masks were resized with nearest-neighbour interpolation. Test probability maps were resized bilinearly back to the stored mask resolution before thresholding and evaluation, so that all metrics refer to the original annotation grid.
+
+% ===========================================================================
+\section{Proposed methodology}\label{sec:method}
+
+The study is a controlled ablation (Fig.~1, Algorithm~1). Everything except the component under test is held constant: split, input resolution, augmentation, optimiser, schedule, early-stopping rule, threshold-selection rule and evaluation code. Each step of the ladder adds one component, so that each pre-specified contrast isolates one design decision.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_workflow.png}
+\caption{\textbf{Figure 1.} Study design. All six models share the split, recipe and threshold rule; the official test set is used only for evaluation.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{algorithms/ALGORITHM_01_protocol.png}
+\caption{\textbf{Algorithm 1.} Controlled ablation of the U-Net family on ISIC 2016}
+\end{figure}
+
+% ===========================================================================
+\section{Model architecture}\label{sec:arch}
+
+All models share a four-level encoder--decoder with base width 32 (32--64--128--256 channels, bottleneck 512), batch normalisation, transposed-convolution up-sampling and a $1\times1$ output convolution (Fig.~2, Algorithm~2). The plain block is two $3\times3$ convolution--BN--ReLU layers. The residual block is convolution--BN--ReLU--convolution--BN with an identity or projection shortcut, followed by ReLU \cite{he2016resnet,zhang2018resunet}:
+\begin{equation*}
+y=\mathrm{ReLU}\big(\mathrm{BN}(W_2\,\mathrm{ReLU}(\mathrm{BN}(W_1x)))+P(x)\big). \qquad\qquad (1)\end{equation*}
+The attention gate on each skip connection computes a coefficient $\alpha\in(0,1)$ per pixel from the skip feature $x$ and the coarser decoder feature $g$ \cite{oktay2018attention}:
+\begin{equation*}
+\alpha=\sigma\big(\psi(\mathrm{ReLU}(W_x x+W_g g))\big),\qquad x'=\alpha\odot x. \qquad\qquad (2)\end{equation*}
+The ablation ladder defines six models (Table~3): (A) U-Net; (B) residual U-Net, with residual blocks in encoder and decoder; (C) attention U-Net; (D) ARU-Net, with a residual encoder and attention gates; (E) ARU-Net with a residual decoder; and (F) model E trained with a Focal-Dice loss. The models have 7.8--8.3 million parameters.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_architecture.png}
+\caption{\textbf{Figure 2.} Architecture of the U-Net family. Attention gates (AG) on the four skip connections are present in models C--F; residual blocks replace the plain blocks in the encoder (B, D--F) and decoder (B, E, F).}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{algorithms/ALGORITHM_02_forward.png}
+\caption{\textbf{Algorithm 2.} Forward pass of the U-Net family with optional residual blocks and attention gates}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{\textbf{Table 3.} The ablation ladder. All models share the encoder--decoder topology, widths and training recipe.}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llllll@{}}
+\toprule
+ & Model & Encoder & Decoder & Attention & Loss \\
+\midrule
+A & U-Net & plain & plain & no & BCE + Dice \\
+B & Residual U-Net & residual & residual & no & BCE + Dice \\
+C & Attention U-Net & plain & plain & yes & BCE + Dice \\
+D & ARU-Net & residual & plain & yes & BCE + Dice \\
+E & ARU-Net + residual decoder & residual & residual & yes & BCE + Dice \\
+F & E + Focal-Dice loss & residual & residual & yes & focal + Dice (0.5 each) \\
+\bottomrule
+\end{tabular*}
+
+\end{table}
+
+% ===========================================================================
+\section{Experimental setup}\label{sec:setup}
+
+All models used one recipe: AdamW \cite{loshchilov2019adamw} with learning rate $10^{-3}$ and weight decay $10^{-4}$, cosine decay over at most 40 epochs, batch size 16 and bfloat16 autocast; early stopping on validation Dice (patience 8), keeping the best checkpoint; augmentation by flips, $90^\circ$ rotations, random resized crops and contrast/brightness jitter. Models A--E used binary cross-entropy plus soft Dice loss \cite{milletari2016vnet},
+\begin{equation*}
+\mathcal{L}_{\mathrm{BCE+Dice}}=\mathrm{BCE}(p,m)+1-\frac{2\sum_i p_i m_i+\epsilon}{\sum_i p_i+\sum_i m_i+\epsilon}, \qquad\qquad (3)\end{equation*}
+and model F used $0.5\cdot$focal ($\gamma=2$) $+\,0.5\cdot$soft Dice \cite{lin2017focal}. Each model was trained with two seeds on an integrated Intel Arc GPU (PyTorch \cite{paszke2019pytorch}, XPU backend), giving 12 runs.
+
+% ===========================================================================
+\section{Baseline models}\label{sec:baselines}
+
+U-Net (A) trained with the shared recipe is the primary baseline for every added component, consistent with evidence that a well-configured U-Net is a strong reference \cite{isensee2021nnunet}. Within the ladder, each model serves as the baseline for the next step: A for B and C, A for D, D for E and E for F. The full model F is also compared directly with A.
+
+% ===========================================================================
+\section{Evaluation metrics}\label{sec:metrics}
+
+For each model and seed, the binarisation threshold (0.30--0.70 in steps of 0.05) was the one that maximised validation Dice; the test set was never used for any choice. With predicted mask $P$ and ground truth $G$, per image,
+\begin{align}
+\mathrm{Dice}&=\frac{2|P\cap G|}{|P|+|G|},\qquad \mathrm{IoU}=\frac{|P\cap G|}{|P\cup G|},\\
+\mathrm{Precision}&=\frac{|P\cap G|}{|P|},\qquad \mathrm{Recall}=\frac{|P\cap G|}{|G|},\\
+\mathrm{HD95}&=\max\Big\{\mathrm{P}_{95}\big(d(\partial P,\partial G)\big),\ \mathrm{P}_{95}\big(d(\partial G,\partial P)\big)\Big\},
+\end{align}
+where $d(\partial A,\partial B)$ are the distances from boundary points of $A$ to the nearest boundary point of $B$, computed with Euclidean distance transforms; ASSD is the mean of both directed distance sets \cite{taha2015metrics,maierhein2024metrics}.
+
+\emph{Statistics.} Per-image values were averaged over the two seeds. Means are reported with 95\% image-bootstrap intervals (2,000 resamples) \cite{efron1979bootstrap}. Six contrasts were pre-specified: B$-$A, C$-$A, D$-$A, E$-$D, F$-$E and F$-$A. They were tested on Dice, IoU and HD95 with the paired Wilcoxon signed-rank test \cite{wilcoxon1945}, Holm-adjusted within each metric \cite{holm1979}. Robustness was assessed by Dice under seven test-time perturbations \cite{hendrycks2019robustness}. Subgroups were tertiles of lesion size and of lesion--skin lightness contrast (difference in mean CIE $L^*$ between lesion and surrounding skin, computed with scikit-image \cite{vanderwalt2014skimage}). Latency was measured with the seed-0 weights (PyTorch fp32, eager mode, batch 1, $192\times192$ input, 4 threads, Intel Core Ultra 9 185H) as the median of 50 runs after 5 warm-up runs.
+
+% ===========================================================================
+\emph{Exploratory analyses (defined after the main results).} Threshold sensitivity was assessed by recomputing mean test Dice at every threshold of the grid. Seed ensembles averaged the two seeds' probability maps of a model, and a 12-run ensemble averaged all runs, each thresholded at the mean of its members' validation-selected thresholds. Post-processing kept the largest 4-connected component of each predicted mask and filled its holes. For area agreement, the predicted area fraction $\hat a$ (mean over seeds) was compared with the expert fraction $a$ through the relative error $(\hat a-a)/a$ and Bland--Altman analysis of the log ratio $\ell=\log(\hat a/a)$ \cite{bland1986agreement}; we report the bias $\exp(\bar\ell)$ and the 95\% limits of agreement $\exp(\bar\ell\pm1.96\,s_\ell)$ of the area ratio. For quality control, the uncertainty of an image was the number of pixels with probability between 0.2 and 0.8 divided by the number of predicted lesion pixels (mean over seeds), and the seed disagreement was $1-\mathrm{Dice}$ between the two seeds' masks; their ability to identify images with Dice below 0.8 was summarised by the AUROC.
+
+\section{Results}\label{sec:results}
+
+\subsection{Training}
+All 12 runs trained without divergence (Fig.~9). Eleven of the 12 used all 40 epochs; the selected checkpoints came from epochs 29--39, and validation Dice was still rising slowly at the end of training. One run took 19--24 minutes, and all 12 runs 4.3 hours. The validation-selected thresholds were 0.45--0.55 (Table~13).
+
+\subsection{Overall performance}
+The six models performed almost identically (Table~4, Fig.~3). Mean Dice ranged from 0.892 (U-Net and ARU-Net) to 0.895 (attention U-Net), mean IoU from 0.821 to 0.826, and HD95 from 30.4 to 32.0 pixels; median Dice was 0.924--0.930. Precision, recall, specificity and ASSD are given in Table~14. Excluding the three test images that duplicate training images changed no mean Dice by more than 0.001 (Table~10).
+
+\begin{table}[htbp]
+\caption{\textbf{Table 4.} Test-set performance and cost of the six models.}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccccc@{}}
+\toprule
+Model & Dice & IoU & HD95 (px) & Params (M) & GMAC & CPU ms \\
+\midrule
+A U-Net & 0.892 & 0.821 & 30.9 & 7.76 & 6.79 & 114 \\
+ & (0.879--0.904) & (0.805--0.837) & (27.1--34.8) &  &  &  \\
+B Res. U-Net & 0.893 & 0.823 & 30.4 & 8.11 & 7.17 & 126 \\
+ & (0.880--0.905) & (0.807--0.838) & (26.8--34.2) &  &  &  \\
+C Att. U-Net & 0.895 & 0.826 & 30.5 & 7.90 & 6.90 & 120 \\
+ & (0.881--0.907) & (0.810--0.841) & (26.7--34.5) &  &  &  \\
+D ARU-Net & 0.892 & 0.821 & 31.2 & 8.07 & 6.98 & 123 \\
+ & (0.879--0.904) & (0.805--0.836) & (27.5--35.1) &  &  &  \\
+E ARU-Net+RD & 0.893 & 0.824 & 31.0 & 8.25 & 7.29 & 132 \\
+ & (0.880--0.906) & (0.808--0.839) & (26.9--35.2) &  &  &  \\
+F E+Focal-Dice & 0.893 & 0.822 & 32.0 & 8.25 & 7.29 & 134 \\
+ & (0.880--0.905) & (0.807--0.837) & (28.0--36.3) &  &  &  \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize Official ISIC 2016 test set (379 images); per-image metrics at stored resolution, averaged over two seeds; 95\% image-bootstrap CI (second row). HD95 in pixels of the stored masks (longer side 512). GMAC and CPU ms (median of 50 runs; PyTorch fp32, batch 1, 4 threads) for one $192\times192$ input. Res., residual; Att., attention; RD, residual decoder (Table 1).\par}
+
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_metrics.png}
+\caption{\textbf{Figure 3.} Dice, IoU and HD95 on the official ISIC 2016 test set (379 images): mean of the seed-averaged per-image values with 95\% image-bootstrap intervals. A, U-Net; B, residual U-Net; C, attention U-Net; D, ARU-Net; E, ARU-Net with residual decoder; F, model E with Focal-Dice loss.}
+\end{figure}
+
+\subsection{Pre-specified contrasts}
+Table~5 shows the six contrasts.
+\begin{itemize}
+\item \textbf{Residual blocks} (B$-$A) did not change any metric (Dice $+0.001$, 95\% CI $-0.002$ to $+0.004$).
+\item \textbf{Attention gates} (C$-$A) gave the only consistent gain: Dice $+0.003$ (0.000 to $+0.005$) and IoU $+0.005$ ($+0.001$ to $+0.008$), both Holm-adjusted $p=0.001$; attention U-Net had the higher Dice on 223 of 379 images. HD95 did not change.
+\item \textbf{ARU-Net} (D$-$A) did not differ from U-Net (Dice $0.000$, $-0.004$ to $+0.004$).
+\item \textbf{The residual decoder} (E$-$D) was significant on all three metrics by the rank test, but mean differences were negligible and their intervals included zero (Dice $+0.001$; HD95 $-0.2$ pixels, $-1.9$ to $+2.3$).
+\item \textbf{The Focal-Dice loss} (F$-$E) did not improve overlap and worsened HD95 by 1.0 pixel ($-0.2$ to $+2.3$; $p_\mathrm{H}=0.042$).
+\item \textbf{The full model} (F$-$A) did not differ from U-Net: Dice $+0.001$ ($-0.004$ to $+0.005$), HD95 $+1.2$ pixels ($-1.0$ to $+3.7$).
+\end{itemize}
+
+\begin{table}[htbp]
+\caption{\textbf{Table 5.} Pre-specified paired contrasts.}
+\scriptsize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lccc@{}}
+\toprule
+Contrast & $\Delta$ Dice & $\Delta$ IoU & $\Delta$ HD95 (px) \\
+\midrule
+B $-$ A & +0.001 & +0.001 & $-$0.5 \\
+(residual blocks) & ($-$0.002 to +0.004) & ($-$0.003 to +0.006) & ($-$2.0 to +1.0) \\
+ & $p_\mathrm{H}$ 1.000 & $p_\mathrm{H}$ 1.000 & $p_\mathrm{H}$ 1.000 \\
+\addlinespace
+C $-$ A & +0.003$^{*}$ & +0.005$^{*}$ & $-$0.4 \\
+(attention gates) & (0.000 to +0.005) & (+0.001 to +0.008) & ($-$1.7 to +1.0) \\
+ & $p_\mathrm{H}$ 0.001 & $p_\mathrm{H}$ 0.001 & $p_\mathrm{H}$ 0.156 \\
+\addlinespace
+D $-$ A & 0.000 & 0.000 & +0.3 \\
+(ARU-Net) & ($-$0.004 to +0.004) & ($-$0.005 to +0.004) & ($-$1.2 to +1.7) \\
+ & $p_\mathrm{H}$ 1.000 & $p_\mathrm{H}$ 1.000 & $p_\mathrm{H}$ 1.000 \\
+\addlinespace
+E $-$ D & +0.001$^{*}$ & +0.003$^{*}$ & $-$0.2$^{*}$ \\
+(residual decoder) & ($-$0.002 to +0.004) & ($-$0.001 to +0.006) & ($-$1.9 to +2.3) \\
+ & $p_\mathrm{H}$ 0.025 & $p_\mathrm{H}$ 0.022 & $p_\mathrm{H}$ 0.022 \\
+\addlinespace
+F $-$ E & $-$0.001 & $-$0.001 & +1.0$^{*}$ \\
+(Focal-Dice loss) & ($-$0.003 to +0.001) & ($-$0.004 to +0.001) & ($-$0.2 to +2.3) \\
+ & $p_\mathrm{H}$ 0.081 & $p_\mathrm{H}$ 0.074 & $p_\mathrm{H}$ 0.042 \\
+\addlinespace
+F $-$ A & +0.001 & +0.001 & +1.2 \\
+(full model) & ($-$0.004 to +0.005) & ($-$0.004 to +0.007) & ($-$1.0 to +3.7) \\
+ & $p_\mathrm{H}$ 0.870 & $p_\mathrm{H}$ 1.000 & $p_\mathrm{H}$ 1.000 \\
+\addlinespace
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize Mean paired per-image difference on the official test set (seed-averaged); 95\% bootstrap CI (2,000 resamples); $p_\mathrm{H}$, two-sided Wilcoxon signed-rank test, Holm-adjusted over the six contrasts within each metric; $^{*}p_\mathrm{H}<0.05$. Negative $\Delta$HD95 is better.\par}
+
+\end{table}
+
+\subsection{Robustness, lesion size and contrast}
+Blur, JPEG quality 30 and down-sampling to 112 pixels lowered Dice by at most 0.006 for every model, and JPEG quality 10 by about 0.02, uniformly across models (Fig.~4, Table~11). Darkening (brightness $\times0.7$) separated the models: U-Net and attention U-Net lost 0.026 and 0.031, the residual U-Net 0.035, and the three models with a residual encoder (D--F) 0.040--0.042. Brightening cost attention U-Net 0.015 and the others 0.020--0.024. These analyses were descriptive.
+
+Lesion size and contrast had much larger effects than architecture (Table~12). Dice was 0.846--0.852 for the smallest third of lesions and 0.920--0.925 for the largest third; 0.865--0.869 for the lowest-contrast third and 0.913--0.915 for the highest-contrast third. Within any tertile, the six models differed by at most 0.006.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_subgroups.png}
+\caption{\textbf{Figure 4.} Mean Dice by tertile of lesion area fraction and of lesion--skin lightness contrast (126--127 test images per tertile), and under test-time perturbations (Gaussian blur radius 1 and 2; JPEG quality 30 and 10; brightness $\times0.7$ and $\times1.3$; down- and up-sampling through $112\times112$).}
+\end{figure}
+
+\subsection{Cost}
+U-Net had 7.76 million parameters, 6.79 GMAC per $192\times192$ image and a CPU latency of 114~ms; attention U-Net 7.90 million, 6.90 GMAC and 120~ms; models E and F 8.25 million, 7.29 GMAC and 132--134~ms, 16--18\% slower than U-Net without being more accurate (Table~4).
+
+\subsection{Seed variability}
+The two seeds of one model differed in mean Dice by up to 0.006 (U-Net, 0.895 vs 0.889; Table~16), larger than the 0.003 range between the six models. Per-image Dice correlated between seeds with Spearman 0.90--0.94, and 8--12\% of images changed Dice by more than 0.05 between seeds of the same model.
+
+% ===========================================================================
+\section{Ablation study}\label{sec:ablation}
+
+Table~6 summarises the ladder as successive component additions, together with their cost.
+
+\begin{table}[htbp]
+\caption{\textbf{Table 6.} Ablation ladder: effect of each component on mean Dice and HD95 and its cost.}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lp{3.7cm}cccc@{}}
+\toprule
+Step & Component & $\Delta$Dice & $\Delta$HD95 (px) & $\Delta$params (M) & $\Delta$latency (ms) \\
+\midrule
+A$\to$B & residual encoder and decoder & $+0.001$ & $-0.5$ & $+0.35$ & $+12$ \\
+A$\to$C & attention gates & $+0.003^{*}$ & $-0.4$ & $+0.14$ & $+6$ \\
+C$\to$D & residual encoder (with gates) & $-0.003$ & $+0.7$ & $+0.17$ & $+3$ \\
+D$\to$E & residual decoder & $+0.001^{*}$ & $-0.2^{*}$ & $+0.18$ & $+9$ \\
+E$\to$F & Focal-Dice loss & $-0.001$ & $+1.0^{*}$ & 0 & $+2^{a}$ \\
+A$\to$F & all components & $+0.001$ & $+1.2$ & $+0.49$ & $+20$ \\
+\botrule
+\end{tabular*}
+\tabnote{$\Delta$ from Tables~4 and 5; $^{*}p_\mathrm{H}<0.05$ for pre-specified contrasts (C$\to$D was not pre-specified). $^{a}$Same architecture; the latency difference reflects measurement noise.}
+\end{table}
+
+Two observations stand out. First, the only component with a consistent effect, attention gates, improved Dice by 0.003 at a cost of 6~ms per image; adding a residual encoder on top of the gates removed this gain. Second, every added component increased latency, whereas none changed overlap or boundary accuracy by an amount that would matter for lesion measurement.
+
+% ===========================================================================
+\section{Error analysis}\label{sec:error}
+
+\subsection{Failures shared by all models}
+Per-image Dice was highly correlated across models (Spearman 0.94--0.98). Each model scored Dice below 0.5 on eight or nine test images; seven failed with all six models, and ten with at least one. The failing images had small lesions (median lesion fraction 0.041 vs 0.235 for the whole test set). The worst image for U-Net shows a small, dark lesion next to a yellow marker sticker: every model and seed included the lesion but labelled almost all surrounding skin as lesion (recall 1.00, precision 0.06; Fig.~5).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig3_examples.png}
+\caption{\textbf{Figure 5.} Best, median and worst test images for U-Net (by two-seed mean Dice), with the ground truth (white) and the seed-0 predictions (orange) of U-Net and attention U-Net. Dice values are for the seed-0 predictions shown.}
+\end{figure}
+
+\subsection{Over- and under-segmentation by lesion size}
+Overall, recall exceeded precision for every model (0.912--0.920 vs 0.897--0.903), and about half of the images were over-segmented (precision $<$ recall; 0.49--0.54; Table~15, Fig.~6). The error type depended on lesion size. Small lesions were over-segmented by every model: precision 0.830--0.839 against recall 0.918--0.929, with 59--68\% of images over-segmented. Large lesions were slightly under-segmented: precision 0.944--0.950 against recall 0.902--0.916, with 37--44\% over-segmented. HD95 was lowest for medium lesions (26.0--27.7 pixels) and higher for small and large lesions (30.9--34.9). The models therefore share a systematic bias---they extend small lesions into the surrounding skin and slightly shrink large ones---that no component removed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figE1_error_decomposition.png}
+\caption{\textbf{Figure 6.} Error decomposition by lesion-size tertile: mean precision, recall and share of over-segmented images (precision $<$ recall) for models A--F (seed-averaged per-image values).}
+\end{figure}
+
+% ===========================================================================
+\section{Explainability: do attention gates attend to the lesion?}\label{sec:xai}
+
+Attention gates are usually motivated by the claim that they suppress background and highlight the target. We tested this for the seed-0 attention U-Net (C) and ARU-Net (D) by recording the coefficients $\alpha$ of Eq.~(2) of all four gates for the 379 test images and comparing them with the expert masks resized to each gate's resolution (Table~7, Fig.~7).
+\begin{itemize}
+\item \textbf{Attention U-Net (C).} The coefficients were not lesion-selective. Pixel-level AUROC of $\alpha$ for the lesion mask was 0.41--0.52 across the four gates, and mean coefficients inside and outside the lesion were similar (0.45--0.59 vs 0.48--0.51). At the finest gate, lesion pixels received slightly \emph{lower} coefficients than background pixels in 64\% of images.
+\item \textbf{ARU-Net (D).} The two coarse gates (48 and 24 pixels) were strongly lesion-selective: AUROC 0.88 and 0.93, mean coefficient 0.74--0.75 inside vs 0.36--0.41 outside, with higher values inside the lesion in 99--100\% of images. The two fine gates were not (0.42 and 0.55).
+\end{itemize}
+Thus the only model whose gates behaved as attention is usually described---ARU-Net---gained nothing in segmentation, whereas the attention U-Net gained 0.003 Dice with gates that did not single out the lesion. The gates therefore act as additional learned feature modulation rather than as a lesion detector, and attention maps should not be presented as evidence of what a segmentation network ``looks at'' without such a quantitative check.
+
+\begin{table}[htbp]
+\caption{\textbf{Table 7.} Attention-gate coefficients relative to the expert lesion mask (379 test images; seed-0 models). Gate 1 is the finest skip connection.}
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Model & Gate & Resolution & Inside lesion & Outside lesion & Images in $>$ out & Pixel AUROC \\
+\midrule
+C & 1 & 192 & 0.450 & 0.502 & 0.36 & 0.408 \\
+C & 2 & 96 & 0.586 & 0.478 & 0.66 & 0.474 \\
+C & 3 & 48 & 0.541 & 0.511 & 0.62 & 0.522 \\
+C & 4 & 24 & 0.455 & 0.488 & 0.48 & 0.489 \\
+D & 1 & 192 & 0.474 & 0.513 & 0.41 & 0.422 \\
+D & 2 & 96 & 0.498 & 0.487 & 0.56 & 0.551 \\
+D & 3 & 48 & 0.741 & 0.412 & 0.99 & 0.882 \\
+D & 4 & 24 & 0.749 & 0.361 & 1.00 & 0.930 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figE2_attention_gates.png}
+\caption{\textbf{Figure 7.} Attention-gate coefficients (0, dark, to 1, yellow) for three test images (median, 90th- and 15th-percentile Dice of attention U-Net). Attention U-Net (C) gates respond to texture throughout the image; the coarse gates of ARU-Net (D) outline the lesion.}
+\end{figure}
+
+% ===========================================================================
+\section{Exploratory analyses: thresholds, ensembling, post-processing, area and quality control}\label{sec:explore}
+
+The analyses in this section were not pre-specified. They re-use the stored probability maps of the 12 runs on the official test set and the validation-selected thresholds; all metrics are computed at the stored mask resolution as in Section~11. Table~8 summarises them.
+
+\emph{Threshold sensitivity.} Between thresholds of 0.40 and 0.70, mean test Dice changed by at most 0.003 for models A--E and by 0.008 for model F, whose Focal-Dice loss produced less sharply separated probabilities. The validation-selected thresholds gave test Dice within 0.001 of the best threshold chosen on the test set itself, so threshold selection did not affect the comparison.
+
+\emph{Seed ensembling.} Averaging the probability maps of the two seeds of each model raised Dice by 0.002--0.006 (to 0.896--0.900) and lowered HD95 by 0.5--3.4 pixels relative to the mean of the single runs. The gain from averaging two seeds of the same model was thus larger than the gain from any architectural component (at most 0.003). Averaging all 12 runs gave Dice 0.900 and HD95 27.5 pixels, with seven images still below Dice 0.5.
+
+\emph{Post-processing.} Keeping the largest connected component and filling holes raised Dice by 0.001--0.003 and lowered HD95 by 3.1--4.0 pixels for every model. Before post-processing, 13--24\% of the predicted masks consisted of more than one component; the models with a residual decoder (B, E, F) produced fragmented masks most often (20--24\%, against 13--15\% for A, C and D). Much of the boundary error measured by HD95 therefore came from small spurious islands, which a standard post-processing step removes and which architecture changes did not.
+
+\emph{Lesion-area agreement.} Because the source draft motivated segmentation by area measurement for severity scoring, we compared the predicted with the expert lesion area per image (Fig.~8). Rank agreement was high (Spearman 0.93--0.94), and the median absolute relative area error was 10.8--11.2\% for every model. However, 25--28\% of the images had an area error above 20\%, and the 95\% limits of agreement of the predicted-to-expert area ratio were about 0.52 to 2.1, with a systematic overestimate of 3--5\% \cite{bland1986agreement}. Errors of this size would matter for area-based severity scores, and they were the same for all six models.
+
+\emph{Uncertainty for quality control.} The ratio of uncertain pixels ($0.2<p<0.8$) to predicted lesion pixels identified images with Dice below 0.8 (40--43 images per model) with an AUROC of 0.85--0.87, and the disagreement between the two seeds with an AUROC of 0.85--0.90. Flagging the 10\% most uncertain images for review raised the mean Dice of the remaining images from 0.892--0.895 to 0.910--0.916. A simple uncertainty measure is thus a more effective safeguard against failures than any of the architectural components \cite{mehrtash2020confidence,jungo2019uncertainty}.
+
+\begin{table}[htbp]
+\caption{\textbf{Table 8.} Exploratory analyses on the official test set (379 images). Single run, mean of the two single-seed runs; 2-seed ensemble, mean probability map of the two seeds; post-processed, largest connected component with holes filled (single runs); area error, median absolute relative error of the lesion area; LoA, 95\% limits of agreement of the predicted/expert area ratio; QC AUROC, detection of images with Dice $<$0.8 by the uncertain-pixel ratio.}
+\footnotesize
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Single run} & \multicolumn{2}{c}{2-seed ensemble} & \multicolumn{2}{c}{Post-processed} & Area error & QC \\
+Model & Dice & HD95 & Dice & HD95 & Dice & HD95 & median (LoA) & AUROC \\
+\midrule
+A & 0.892 & 30.9 & 0.896 & 30.4 & 0.894 & 27.4 & 11.2\% (0.52--2.05) & 0.87 \\
+B & 0.893 & 30.4 & 0.897 & 28.9 & 0.895 & 27.4 & 11.1\% (0.53--2.09) & 0.87 \\
+C & 0.895 & 30.5 & 0.900 & 28.2 & 0.897 & 26.5 & 11.1\% (0.52--2.13) & 0.86 \\
+D & 0.892 & 31.2 & 0.897 & 30.5 & 0.895 & 27.4 & 10.9\% (0.52--2.11) & 0.85 \\
+E & 0.893 & 31.0 & 0.896 & 28.9 & 0.894 & 27.9 & 10.9\% (0.52--2.04) & 0.87 \\
+F & 0.893 & 32.0 & 0.896 & 28.7 & 0.894 & 28.0 & 10.8\% (0.52--2.07) & 0.85 \\
+\midrule
+All 12 runs & -- & -- & 0.901 & 27.5 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figE3_area.png}
+\caption{\textbf{Figure 8.} Exploratory: agreement between predicted and expert lesion area (attention U-Net, seed-averaged areas). Left, predicted against expert area fraction (log scales; line of identity). Right, Bland--Altman plot of the log$_2$ area ratio against the mean log$_2$ area, with the mean bias and 95\% limits of agreement.}
+\end{figure}
+
+\section{Implementation and code analysis}\label{sec:code}
+
+The pipeline consists of 13 Python modules with 888 non-blank, non-comment lines (Table~9). All six configurations are produced by a single model class with three switches (residual encoder, residual decoder, attention), which guarantees that the models differ only in the component under test (Listing~1). Training exports probability maps for the validation set, the clean test set and every perturbation; thresholds, metrics, statistics and figures are computed from these stored maps.
+
+\begin{lstlisting}[caption={Attention gate and configurable U-Net family (\texttt{experiments/models.py}, abridged).}]
+class Gate(nn.Module):
+    def forward(self, x, g):
+        g = F.interpolate(self.wg(g), size=x.shape[-2:], mode="bilinear", align_corners=False)
+        a = self.psi(F.relu(self.wx(x) + g)); self.last = a      # coefficients kept for analysis
+        return x * a
+
+class UNetFamily(nn.Module):
+    def __init__(self, res_enc=False, res_dec=False, attn=False, base=32, **_):
+        E = Residual if res_enc else Plain; Dc = Residual if res_dec else Plain
+        ...
+\end{lstlisting}
+
+\begin{table}[htbp]
+\caption{\textbf{Table 9.} Code modules and size (non-blank, non-comment Python lines).}
+\footnotesize
+\begin{tabular}{@{}p{4.9cm}p{6.3cm}r@{}}
+\toprule
+Module & Role & Lines \\
+\midrule
+\texttt{common.py} & paths, constants, device and seeding & 38 \\
+\texttt{evaluation/\allowbreak{}cost.py} & parameters, MACs and CPU latency & 45 \\
+\texttt{evaluation/\allowbreak{}evaluate.py} & thresholds, overlap and boundary metrics, contrasts, robustness, subgroups & 114 \\
+\texttt{experiments/\allowbreak{}models.py} & U-Net family: plain/residual blocks, attention gates & 52 \\
+\texttt{experiments/\allowbreak{}train.py} & training with one recipe; exports probability maps & 97 \\
+\texttt{figure\_generation/\allowbreak{}make\_diagrams.py} & workflow and architecture diagrams & 44 \\
+\texttt{figure\_generation/\allowbreak{}make\_figures.py} & figures & 100 \\
+\texttt{figure\_generation/\allowbreak{}pubstyle.py} & figure style & 47 \\
+\texttt{preprocessing/\allowbreak{}build\_dataset.py} & ISIC 2016 arrays, split, near-duplicate audit & 62 \\
+\texttt{preprocessing/\allowbreak{}perturb.py} & seven acquisition perturbations & 19 \\
+\texttt{statistics/\allowbreak{}extended\_analysis.py} & error decomposition, seed variability, attention gates & 150 \\
+\texttt{statistics/\allowbreak{}failure\_analysis.py} & failure analysis & 31 \\
+\texttt{table\_generation/\allowbreak{}make\_tables.py} & LaTeX tables & 89 \\
+\midrule
+Total (13 modules) & & 888 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+The exploratory analyses of Section~16 were added later as two further modules (\texttt{evaluation/exploratory\_extra.py} and \texttt{table\_generation/make\_exploratory\_outputs.py}, about 160 non-blank lines) that read only the stored probability maps. Training on the GPU was not bit-exact, which the two-seed design quantifies. Weights were saved for the seed-0 runs, which allowed the post hoc attention-gate analysis without re-training.
+
+% ===========================================================================
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Principal findings}
+Under one training recipe, a fixed split and an official test set, none of the components of an attention residual U-Net produced a gain that would matter in practice. Attention gates gave a statistically consistent but very small gain of 0.003 in Dice; residual blocks, a residual decoder and a Focal-Dice loss gave none, and the Focal-Dice loss slightly worsened boundaries. The complete model was 18\% slower than U-Net and no more accurate. The draft's claim of a 7.5-point Dice gain was therefore not reproduced on public data: our plain U-Net alone reached 0.892, close to the 0.895 that the draft reported for its ARU-Net.
+
+These findings agree with work showing that a well-configured U-Net is hard to beat \cite{isensee2021nnunet}, and that many claimed improvements are of the same size as the variation from seeds, splits and evaluation choices \cite{varoquaux2022failures,bouthillier2021variance}. Here, the range between models was smaller than the difference between two seeds of U-Net. For the residual decoder, the rank test detected a consistent shift in per-image ranking, while the mean differences were at most 0.003 (IoU) and 0.2 pixels (HD95), with intervals including zero.
+
+\subsection{Attention gates and interpretability}
+The attention-gate analysis adds a mechanistic reason for caution. Attention coefficient maps are commonly shown as qualitative evidence that a network focuses on the lesion. In our data, the gates of the attention U-Net did not distinguish lesion from skin, and the gates that did (in ARU-Net) did not improve segmentation. A component's description does not guarantee its function, and interpretability claims should be tested against ground truth.
+
+\subsection{Where the remaining error lies}
+Lesion size and contrast changed Dice by 0.05--0.07, more than ten times the largest architectural effect, and every model over-segmented small lesions. The same few small or low-contrast lesions defeated every model. Reducing these failures is more likely to need more data, multi-scale inputs or higher resolution, boundary-aware losses \cite{kervadec2019boundary} or artefact handling than another encoder block. The darkening analysis shows that a component can trade robustness for a negligible gain on clean images, so robustness should be reported alongside accuracy.
+
+\subsection{Cheaper levers than architecture}
+The exploratory analyses put the architectural effects in perspective. Averaging two training runs of the same network improved Dice by up to 0.006, twice the effect of attention gates, and a connected-component post-processing step lowered HD95 by 3--4 pixels, more than any component changed it. Both are standard practice in segmentation challenges and in nnU-Net \cite{isensee2021nnunet,lakshminarayanan2017ensembles,kamnitsas2018ensembles}, yet comparisons of new architectures often omit them for the baseline. If a proposed variant is compared with a single-run U-Net without post-processing while the variant benefits from either, the reported gain will be inflated. Likewise, a per-image uncertainty score flagged most failures; for clinical area measurement, where 25--28\% of images had area errors above 20\%, flagging uncertain images for human correction is more useful than a marginally better encoder.
+
+\subsection{Comparison with previous studies}
+Our absolute results were below the leading ISIC 2016 entries \cite{yuan2017jaccard}, because we used a lower input resolution, a short schedule and no test-time augmentation; the aim was a fair comparison, not a new state of the art. The finding that attention and residual variants add little over a well-trained U-Net agrees with nnU-Net's large-scale evidence \cite{isensee2021nnunet} and with surveys of skin-lesion segmentation that note small and inconsistent differences between architectures evaluated under different protocols \cite{mirikharaji2023survey}. Original reports of attention U-Net \cite{oktay2018attention} and residual U-Nets \cite{zhang2018resunet,alom2019r2unet} showed gains on other tasks and data; our results do not contradict them, but show that on dermoscopic lesions with a strong baseline the gains are within seed-to-seed variation.
+
+\subsection{Implications for area-based severity scoring}
+The source draft motivated segmentation by the measurement of affected area in psoriasis and eczema, where area enters severity scores such as PASI and EASI \cite{fredriksson1978pasi,hanifin2001easi}. In these scores, the area of each body region is graded in bands (for example, 10--29\%, 30--49\% of the region), so an error of 20\% of the true area can move a patient across a band boundary when the affected area lies near it. On dermoscopic images of single lesions---a much easier setting than wide-field photographs of multi-focal inflammatory disease---a quarter of the images had area errors above 20\% with every architecture, and the limits of agreement spanned roughly a halving to a doubling of the area. Automated area estimates for severity scoring would therefore need either substantially better segmentation or a review step for uncertain images, and they would have to be compared with the agreement between clinicians who estimate the same areas. The architectural components studied here did not change this picture; the uncertainty-based flagging did.
+
+\subsection{Recommendations}
+\begin{enumerate}
+\item Train baseline and variants with one recipe, several seeds and validation-only threshold selection, and report seed spread.
+\item Apply the same ensembling and post-processing to all models, or to none.
+\item Report boundary metrics, lesion-size and contrast subgroups, robustness and area agreement, not only Dice.
+\item Test interpretability claims, such as attention maps, against ground truth.
+\item Report an uncertainty-based quality-control analysis when segmentation is intended for measurement.
+\end{enumerate}
+
+% ===========================================================================
+\section{Limitations}\label{sec:limitations}
+
+\begin{itemize}
+\item \textbf{Data.} One dermoscopic dataset of mostly light skin was used \cite{gutman2016isic,bevcevic2024skincolor}; larger ISIC datasets \cite{codella2018isic} and other image types may behave differently.
+\item \textbf{Clinical target.} The draft targeted psoriasis and eczema, which are diffuse, multi-focal and often photographed without a dermoscope \cite{dash2019psorseg}. Our results do not transfer to them.
+\item \textbf{Training.} Two seeds and one recipe were used, at 192 pixels and at most 40 epochs, while validation Dice was still rising. Per-model tuning might change the ranking, although such tuning is what makes published comparisons hard to interpret.
+\item \textbf{Analyses.} Robustness, subgroup, error and attention analyses were descriptive and post hoc; attention maps were analysed for seed-0 models only. Latency was measured on one CPU.
+\item \textbf{Exploratory analyses.} Threshold, ensembling, post-processing, area and quality-control analyses (Section~16) were defined after the main results were known and were not tested for significance; the post-processing and uncertainty rules were not tuned.
+\end{itemize}
+
+% ===========================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+In a controlled ablation on ISIC 2016, attention gates improved a U-Net by 0.003 in Dice, and residual blocks, a residual decoder and a Focal-Dice loss improved it by nothing. The complete attention residual U-Net matched a plain U-Net at 18\% higher latency. Lesion size and contrast mattered more than architecture, and attention gates did not necessarily attend to the lesion. Proposals of new U-Net variants should be compared under a shared recipe, with several seeds, boundary metrics, subgroup analyses and quantitative checks of their interpretability claims.
+
+% ===========================================================================
+\section{Future work}\label{sec:future}
+
+\begin{itemize}
+\item Annotate psoriasis and eczema photographs with lesion masks and repeat the ablation on inflammatory, multi-focal disease.
+\item Extend the protocol to larger ISIC releases, higher resolution, longer schedules and nnU-Net-style self-configuration.
+\item Test boundary-aware losses and multi-scale inputs aimed at small, low-contrast lesions.
+\item Evaluate attention-gate selectivity and robustness across datasets and darker skin types.
+\end{itemize}
+
+\backmatter
+
+\bmhead{Acknowledgements}
+We thank the International Skin Imaging Collaboration for making the ISIC 2016 data publicly available.
+
+\section*{Declarations}
+
+\begin{itemize}
+\item \textbf{Funding:} This research received no specific grant from any funding agency in the public, commercial or not-for-profit sectors [authors to confirm].
+\item \textbf{Competing interests:} The authors declare no competing interests.
+\item \textbf{Ethics approval and consent to participate:} Not applicable (public, de-identified benchmark data; no new data collected).
+\item \textbf{Consent for publication:} Not applicable.
+\item \textbf{Data availability:} ISIC 2016 is available from the ISIC Archive (CC BY-NC). Per-image results, thresholds and audit files will be available at \url{https://github.com/Saksham367/aru-net-skin-lesion-segmentation}.
+\item \textbf{Code availability:} All code (Python 3.14, PyTorch, scikit-image) is provided with this manuscript and will be released under an open-source licence at acceptance \url{https://github.com/Saksham367/aru-net-skin-lesion-segmentation}; reproduction steps are in Appendix~23.
+\item \textbf{Author contribution:} Amit Kumar Gupta: conceptualisation, methodology, writing---original draft. Ruchi Rani Garg: formal analysis, validation, writing---review and editing. Saksham Agarwal: software, data curation, investigation, visualisation, writing---original draft. Nripendra Narayan Das: supervision, project administration, writing---review and editing. All authors read and approved the final manuscript [authors to confirm CRediT roles].
+\item \textbf{Use of AI tools:} The authors used an AI assistant (Claude, Anthropic) to help write analysis code and draft and edit the text. All analyses were executed and checked by the authors, who take full responsibility for the content [authors to edit to reflect actual use].
+\end{itemize}
+
+\begin{appendices}
+
+\section{Supplementary results}\label{app:supp}
+
+\begin{table}[htbp]
+\caption{\textbf{Table 10.} Test-set performance excluding the three test images that duplicate training images.}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lccc@{}}
+\toprule
+Model & Dice & IoU & HD95 (px) \\
+\midrule
+A U-Net & 0.892 & 0.821 & 31.0 \\
+ & (0.879--0.903) & (0.805--0.836) & (27.5--34.8) \\
+B Res. U-Net & 0.893 & 0.822 & 30.6 \\
+ & (0.881--0.904) & (0.807--0.837) & (27.1--34.3) \\
+C Att. U-Net & 0.894 & 0.825 & 30.6 \\
+ & (0.882--0.906) & (0.810--0.840) & (27.0--34.4) \\
+D ARU-Net & 0.892 & 0.821 & 31.3 \\
+ & (0.880--0.903) & (0.806--0.835) & (27.8--35.3) \\
+E ARU-Net+RD & 0.893 & 0.823 & 31.2 \\
+ & (0.880--0.905) & (0.808--0.838) & (27.4--35.4) \\
+F E+Focal-Dice & 0.892 & 0.822 & 32.2 \\
+ & (0.880--0.904) & (0.807--0.836) & (28.5--36.5) \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize As Table 2, excluding the 3 test images that duplicate training images (376 images).\par}
+
+\end{table}
+
+\begin{table}[htbp]
+\caption{\textbf{Table 11.} Mean Dice under test-time perturbations.}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccccccc@{}}
+\toprule
+Model & clean & blur 1 & blur 2 & JPEG 30 & JPEG 10 & dark 0.7 & bright 1.3 & 112 px \\
+\midrule
+A U-Net & 0.892 & 0.890 & 0.887 & 0.890 & 0.873 & 0.866 & 0.868 & 0.891 \\
+B Res. U-Net & 0.893 & 0.890 & 0.887 & 0.890 & 0.874 & 0.858 & 0.871 & 0.892 \\
+C Att. U-Net & 0.895 & 0.892 & 0.890 & 0.892 & 0.875 & 0.864 & 0.880 & 0.893 \\
+D ARU-Net & 0.892 & 0.889 & 0.886 & 0.889 & 0.872 & 0.852 & 0.872 & 0.891 \\
+E ARU-Net+RD & 0.893 & 0.890 & 0.888 & 0.890 & 0.873 & 0.851 & 0.870 & 0.891 \\
+F E+Focal-Dice & 0.893 & 0.890 & 0.887 & 0.889 & 0.873 & 0.851 & 0.869 & 0.891 \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize Mean Dice on the official test set (seed-averaged) with perturbations applied to the test images at inference.\par}
+
+\end{table}
+
+\begin{table}[htbp]
+\caption{\textbf{Table 12.} Dice and HD95 by lesion-size and contrast tertile.}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llcccccc@{}}
+\toprule
+Model & Metric & \multicolumn{3}{c}{size tertile} & \multicolumn{3}{c}{contrast tertile} \\
+ & & small & medium & large & low & medium & high \\
+\midrule
+A U-Net & Dice & 0.848 & 0.907 & 0.921 & 0.867 & 0.895 & 0.914 \\
+ & HD95 & 32.9 & 26.0 & 33.7 & 36.9 & 31.4 & 24.4 \\
+B Res. U-Net & Dice & 0.849 & 0.906 & 0.925 & 0.868 & 0.898 & 0.913 \\
+ & HD95 & 30.9 & 27.7 & 32.8 & 34.8 & 31.2 & 25.2 \\
+C Att. U-Net & Dice & 0.850 & 0.909 & 0.925 & 0.869 & 0.900 & 0.915 \\
+ & HD95 & 32.6 & 26.2 & 32.7 & 35.5 & 31.0 & 24.9 \\
+D ARU-Net & Dice & 0.846 & 0.908 & 0.923 & 0.867 & 0.895 & 0.914 \\
+ & HD95 & 33.3 & 26.4 & 33.8 & 35.3 & 32.8 & 25.5 \\
+E ARU-Net+RD & Dice & 0.851 & 0.906 & 0.923 & 0.868 & 0.899 & 0.914 \\
+ & HD95 & 32.3 & 27.7 & 33.0 & 35.0 & 31.1 & 27.0 \\
+F E+Focal-Dice & Dice & 0.852 & 0.906 & 0.920 & 0.865 & 0.899 & 0.914 \\
+ & HD95 & 34.3 & 26.9 & 34.9 & 36.8 & 31.8 & 27.6 \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize Tertiles of the ground-truth lesion area fraction and of the lesion--skin lightness contrast (CIE $L^*$) of the test images (n per tertile: 127, 126, 126).\par}
+
+\end{table}
+
+\begin{table}[htbp]
+\caption{\textbf{Table 13.} Validation-selected thresholds.}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lccc@{}}
+\toprule
+Model & Seed & Threshold & Validation Dice \\
+\midrule
+A U-Net & 0 & 0.55 & 0.8956 \\
+A U-Net & 1 & 0.55 & 0.8859 \\
+B Res. U-Net & 0 & 0.50 & 0.8969 \\
+B Res. U-Net & 1 & 0.45 & 0.8903 \\
+C Att. U-Net & 0 & 0.45 & 0.9009 \\
+C Att. U-Net & 1 & 0.55 & 0.8939 \\
+D ARU-Net & 0 & 0.50 & 0.8916 \\
+D ARU-Net & 1 & 0.45 & 0.8905 \\
+E ARU-Net+RD & 0 & 0.50 & 0.8947 \\
+E ARU-Net+RD & 1 & 0.50 & 0.8881 \\
+F E+Focal-Dice & 0 & 0.50 & 0.8938 \\
+F E+Focal-Dice & 1 & 0.50 & 0.8860 \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize Threshold maximising mean validation Dice over 0.30--0.70 (step 0.05); computed at network resolution.\par}
+
+\end{table}
+
+\begin{table}[htbp]
+\caption{\textbf{Table 14.} Precision, recall, specificity and ASSD.}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccc@{}}
+\toprule
+Model & Precision & Recall & Specificity & ASSD (px) \\
+\midrule
+A U-Net & 0.902 & 0.913 & 0.961 & 12.4 \\
+ & (0.886--0.918) & (0.902--0.923) & (0.952--0.969) & (10.8--14.1) \\
+B Res. U-Net & 0.897 & 0.919 & 0.956 & 12.1 \\
+ & (0.882--0.913) & (0.908--0.929) & (0.947--0.965) & (10.5--13.8) \\
+C Att. U-Net & 0.901 & 0.920 & 0.957 & 11.9 \\
+ & (0.886--0.916) & (0.910--0.930) & (0.948--0.965) & (10.3--13.7) \\
+D ARU-Net & 0.899 & 0.917 & 0.958 & 12.2 \\
+ & (0.884--0.914) & (0.907--0.928) & (0.948--0.966) & (10.6--13.9) \\
+E ARU-Net+RD & 0.903 & 0.913 & 0.959 & 12.8 \\
+ & (0.887--0.919) & (0.901--0.924) & (0.950--0.968) & (10.7--15.5) \\
+F E+Focal-Dice & 0.903 & 0.912 & 0.961 & 13.0 \\
+ & (0.888--0.918) & (0.901--0.922) & (0.953--0.969) & (10.9--15.7) \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize Official ISIC 2016 test set (379 images); per-image metrics at stored resolution, averaged over two seeds; 95\% image-bootstrap CI (second row). ASSD in pixels of the stored masks (longer side 512).\par}
+
+\end{table}
+
+\begin{table}[htbp]
+\caption{\textbf{Table 15.} Error decomposition by lesion-size tertile (seed-averaged per-image means; over-seg., share of images with precision $<$ recall).}
+\footnotesize
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Model & Size tertile & $n$ & Dice & Precision & Recall & Over-seg. & HD95 \\
+\midrule
+A & all & 379 & 0.892 & 0.902 & 0.913 & 0.49 & 30.9 \\
+ & small & 127 & 0.848 & 0.835 & 0.919 & 0.61 & 32.9 \\
+ & medium & 126 & 0.907 & 0.924 & 0.912 & 0.48 & 26.0 \\
+ & large & 126 & 0.921 & 0.949 & 0.906 & 0.40 & 33.7 \\
+\midrule
+B & all & 379 & 0.893 & 0.897 & 0.919 & 0.54 & 30.4 \\
+ & small & 127 & 0.849 & 0.832 & 0.925 & 0.65 & 30.9 \\
+ & medium & 126 & 0.906 & 0.917 & 0.916 & 0.52 & 27.7 \\
+ & large & 126 & 0.925 & 0.944 & 0.916 & 0.44 & 32.8 \\
+\midrule
+C & all & 379 & 0.895 & 0.901 & 0.920 & 0.53 & 30.5 \\
+ & small & 127 & 0.850 & 0.835 & 0.929 & 0.68 & 32.6 \\
+ & medium & 126 & 0.909 & 0.924 & 0.916 & 0.52 & 26.2 \\
+ & large & 126 & 0.925 & 0.945 & 0.916 & 0.40 & 32.7 \\
+\midrule
+D & all & 379 & 0.892 & 0.899 & 0.917 & 0.54 & 31.2 \\
+ & small & 127 & 0.846 & 0.830 & 0.925 & 0.66 & 33.3 \\
+ & medium & 126 & 0.908 & 0.920 & 0.916 & 0.52 & 26.4 \\
+ & large & 126 & 0.923 & 0.947 & 0.911 & 0.44 & 33.8 \\
+\midrule
+E & all & 379 & 0.893 & 0.903 & 0.913 & 0.50 & 31.0 \\
+ & small & 127 & 0.851 & 0.839 & 0.918 & 0.59 & 32.3 \\
+ & medium & 126 & 0.906 & 0.922 & 0.913 & 0.49 & 27.7 \\
+ & large & 126 & 0.923 & 0.950 & 0.908 & 0.42 & 33.0 \\
+\midrule
+F & all & 379 & 0.893 & 0.903 & 0.912 & 0.50 & 32.0 \\
+ & small & 127 & 0.852 & 0.839 & 0.921 & 0.64 & 34.3 \\
+ & medium & 126 & 0.906 & 0.921 & 0.912 & 0.48 & 26.9 \\
+ & large & 126 & 0.920 & 0.950 & 0.902 & 0.37 & 34.9 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\begin{table}[htbp]
+\caption{\textbf{Table 16.} Seed variability of mean Dice and per-image agreement between seeds.}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & Dice seed 0 & Dice seed 1 & $|\Delta|$ & Spearman (images) & Images $|\Delta \mathrm{Dice}|>0.05$ \\
+\midrule
+A & 0.895 & 0.889 & 0.006 & 0.927 & 0.103 \\
+B & 0.893 & 0.893 & 0.001 & 0.922 & 0.108 \\
+C & 0.895 & 0.895 & 0.000 & 0.916 & 0.103 \\
+D & 0.891 & 0.893 & 0.002 & 0.919 & 0.108 \\
+E & 0.894 & 0.893 & 0.000 & 0.939 & 0.082 \\
+F & 0.895 & 0.890 & 0.005 & 0.896 & 0.119 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/figS1_training.png}
+\caption{\textbf{Figure 9.} Validation Dice per epoch for all 12 runs.}
+\end{figure}
+
+\section{Reproduction steps}\label{app:repro}
+\begin{enumerate}
+\item Download ISIC 2016 Part 1 into \texttt{\_PUBLIC\_DATA\_CACHE/isic2016}.
+\item \texttt{python preprocessing/build\_dataset.py} (arrays, split, near-duplicate audit).
+\item \texttt{python experiments/train.py -{}-config c -{}-seed s} for the six configurations and two seeds.
+\item \texttt{python evaluation/evaluate.py}; \texttt{evaluation/cost.py} (idle machine).
+\item \texttt{python statistics/failure\_analysis.py}; \texttt{statistics/extended\_analysis.py}.
+\item Figure and table scripts in \texttt{figure\_generation/} and \texttt{table\_generation/}.
+\end{enumerate}
+
+\end{appendices}
+
+\section*{References}
+
+\bibliography{references}
+
+\end{document}

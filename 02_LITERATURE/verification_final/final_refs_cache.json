@@ -1,0 +1,146 @@
+{
+"long2015fcn": {
+"bib": "@inproceedings{long2015fcn,\n  author = {Long, Jonathan and Shelhamer, Evan and Darrell, Trevor},\n  title = {{Fully convolutional networks for semantic segmentation}},\n  year = {2015},\n  doi = {10.1109/cvpr.2015.7298965},\n  booktitle = {2015 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},\n  pages = {3431--3440},\n  publisher = {IEEE}\n}\n",
+"row": [
+"long2015fcn",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1109/cvpr.2015.7298965",
+"Fully convolutional networks for semantic segmentation",
+"2015 IEEE Conference on Computer Vision and Pattern Recognition (CVPR) 2015",
+"1.00"
+]
+},
+"zhou2018unetpp": {
+"bib": "@incollection{zhou2018unetpp,\n  author = {Zhou, Zongwei and Rahman Siddiquee, Md Mahfuzur and Tajbakhsh, Nima and Liang, Jianming},\n  title = {{UNet++: A Nested U-Net Architecture for Medical Image Segmentation}},\n  year = {2018},\n  doi = {10.1007/978-3-030-00889-5_1},\n  booktitle = {Lecture Notes in Computer Science},\n  pages = {3--11},\n  publisher = {Springer International Publishing}\n}\n",
+"row": [
+"zhou2018unetpp",
+"VERIFIED",
+"OpenAlex match -> Crossref DOI record",
+"https://doi.org/10.1007/978-3-030-00889-5_1",
+"UNet++: A Nested U-Net Architecture for Medical Image Segmentation",
+"Lecture Notes in Computer Science 2018",
+"1.00"
+]
+},
+"schlemper2019attentiongated": {
+"bib": "@article{schlemper2019attentiongated,\n  author = {Schlemper, Jo and Oktay, Ozan and Schaap, Michiel and Heinrich, Mattias and Kainz, Bernhard and Glocker, Ben and Rueckert, Daniel},\n  title = {{Attention gated networks: Learning to leverage salient regions in medical images}},\n  year = {2019},\n  doi = {10.1016/j.media.2019.01.012},\n  journal = {Medical Image Analysis},\n  volume = {53},\n  pages = {197--207}\n}\n",
+"row": [
+"schlemper2019attentiongated",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1016/j.media.2019.01.012",
+"Attention gated networks: Learning to leverage salient regions in medical images",
+"Medical Image Analysis 2019",
+"1.00"
+]
+},
+"chen2021transunet": {
+"bib": "@article{chen2021transunet,\n  author = {Jieneng Chen and Yongyi Lu and Qihang Yu and Xiangde Luo and Ehsan Adeli and Yan Wang and Le L\u00fc and Alan Yuille and Yuyin Zhou},\n  title = {{TransUNet: Transformers Make Strong Encoders for Medical Image Segmentation}},\n  year = {2021},\n  doi = {10.48550/arxiv.2102.04306},\n  journal = {arXiv (Cornell University)}\n}\n",
+"row": [
+"chen2021transunet",
+"VERIFIED",
+"OpenAlex",
+"https://doi.org/10.48550/arxiv.2102.04306",
+"TransUNet: Transformers Make Strong Encoders for Medical Image Segmentation",
+"arXiv (Cornell University) 2021",
+"1.00"
+]
+},
+"reinke2024pitfalls": {
+"bib": "@article{reinke2024pitfalls,\n  author = {Reinke, Annika and Tizabi, Minu D. and Baumgartner, Michael and Eisenmann, Matthias and Heckmann-N\u00f6tzel, Doreen and Kavur, A. Emre and R\u00e4dsch, Tim and Sudre, Carole H. and Acion, Laura and Antonelli, Michela and Arbel, Tal and Bakas, Spyridon and Benis, Arriel and Buettner, Florian and Cardoso, M. Jorge and Cheplygina, Veronika and Chen, Jianxu and Christodoulou, Evangelia and Cimini, Beth A. and Farahani, Keyvan and Ferrer, Luciana and Galdran, Adrian and van Ginneken, Bram and Glocker, Ben and Godau, Patrick and Hashimoto, Daniel A. and Hoffman, Michael M. and Huisman, Merel and Isensee, Fabian and Jannin, Pierre and Kahn, Charles E. and Kainmueller, Dagmar and Kainz, Bernhard and Karargyris, Alexandros and Kleesiek, Jens and Kofler, Florian and Kooi, Thijs and Kopp-Schneider, Annette and Kozubek, Michal and Kreshuk, Anna and Kurc, Tahsin and Landman, Bennett A. and Litjens, Geert and Madani, Amin and Maier-Hein, Klaus and Martel, Anne L. and Meijering, Erik and Menze, Bjoern and Moons, Karel G. M. and M\u00fcller, Henning and Nichyporuk, Brennan and Nickel, Felix and Petersen, Jens and Rafelski, Susanne M. and Rajpoot, Nasir and Reyes, Mauricio and Riegler, Michael A. and Rieke, Nicola and Saez-Rodriguez, Julio and S\u00e1nchez, Clara I. and Shetty, Shravya and Summers, Ronald M. and Taha, Abdel A. and Tiulpin, Aleksei and Tsaftaris, Sotirios A. and Van Calster, Ben and Varoquaux, Ga\u00ebl and Yaniv, Ziv R. and J\u00e4ger, Paul F. and Maier-Hein, Lena},\n  title = {{Understanding metric-related pitfalls in image analysis validation}},\n  year = {2024},\n  doi = {10.1038/s41592-023-02150-0},\n  journal = {Nature Methods},\n  volume = {21},\n  number = {2},\n  pages = {182--194}\n}\n",
+"row": [
+"reinke2024pitfalls",
+"VERIFIED",
+"OpenAlex match -> Crossref DOI record",
+"https://doi.org/10.1038/s41592-023-02150-0",
+"Understanding metric-related pitfalls in image analysis validation",
+"Nature Methods 2024",
+"1.00"
+]
+},
+"kervadec2019boundary": {
+"bib": "@article{kervadec2019boundary,\n  author = {Kervadec, Hoel and Bouchtiba, Jihene and Desrosiers, Christian and Granger, Eric and Dolz, Jose and Ben Ayed, Ismail},\n  title = {{Boundary loss for highly unbalanced segmentation}},\n  year = {2021},\n  doi = {10.1016/j.media.2020.101851},\n  journal = {Medical Image Analysis},\n  volume = {67},\n  pages = {101851}\n}\n",
+"row": [
+"kervadec2019boundary",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1016/j.media.2020.101851",
+"Boundary loss for highly unbalanced segmentation",
+"Medical Image Analysis 2021",
+"0.85"
+]
+},
+"tschandl2018ham": {
+"bib": "@article{tschandl2018ham,\n  author = {Tschandl, Philipp and Rosendahl, Cliff and Kittler, Harald},\n  title = {{The HAM10000 dataset, a large collection of multi-source dermatoscopic images of common pigmented skin lesions}},\n  year = {2018},\n  doi = {10.1038/sdata.2018.161},\n  journal = {Scientific Data},\n  volume = {5},\n  number = {1},\n  pages = {180161}\n}\n",
+"row": [
+"tschandl2018ham",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1038/sdata.2018.161",
+"The HAM10000 dataset, a large collection of multi-source dermatoscopic images of common pigmented skin lesions",
+"Scientific Data 2018",
+"1.00"
+]
+},
+"bouthillier2021variance": {
+"bib": "@article{bouthillier2021variance,\n  author = {Xavier Bouthillier and Pierre Delaunay and Mirko Bronzi and Assya Trofimov and Brennan Nichyporuk and Justin Szeto and Naz Sepah and Edward Raff and Kanika Madan and Vikram Voleti and Samira Ebrahimi Kahou and Vincent Michalski and Dmitriy Serdyuk and Tal Arbel and Pal, Chris and Ga\u00ebl Varoquaux and Vincent, Pascal},\n  title = {{Accounting for Variance in Machine Learning Benchmarks}},\n  year = {2021},\n  doi = {10.48550/arxiv.2103.03098},\n  journal = {arXiv (Cornell University)}\n}\n",
+"row": [
+"bouthillier2021variance",
+"VERIFIED",
+"OpenAlex",
+"https://doi.org/10.48550/arxiv.2103.03098",
+"Accounting for Variance in Machine Learning Benchmarks",
+"arXiv (Cornell University) 2021",
+"1.00"
+]
+},
+"kapoor2023leakage": {
+"bib": "@article{kapoor2023leakage,\n  author = {Kapoor, Sayash and Narayanan, Arvind},\n  title = {{Leakage and the reproducibility crisis in machine-learning-based science}},\n  year = {2023},\n  doi = {10.1016/j.patter.2023.100804},\n  journal = {Patterns},\n  volume = {4},\n  number = {9},\n  pages = {100804}\n}\n",
+"row": [
+"kapoor2023leakage",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1016/j.patter.2023.100804",
+"Leakage and the reproducibility crisis in machine-learning-based science",
+"Patterns 2023",
+"1.00"
+]
+},
+"lecun2015deep": {
+"bib": "@article{lecun2015deep,\n  author = {LeCun, Yann and Bengio, Yoshua and Hinton, Geoffrey},\n  title = {{Deep learning}},\n  year = {2015},\n  doi = {10.1038/nature14539},\n  journal = {Nature},\n  volume = {521},\n  number = {7553},\n  pages = {436--444}\n}\n",
+"row": [
+"lecun2015deep",
+"VERIFIED",
+"Crossref",
+"https://doi.org/10.1038/nature14539",
+"Deep learning",
+"Nature 2015",
+"1.00"
+]
+},
+"ioffe2015bn": {
+"bib": "@article{ioffe2015bn,\n  author = {Sergey Ioffe and Christian Szegedy},\n  title = {{Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift}},\n  year = {2015},\n  doi = {10.48550/arxiv.1502.03167},\n  journal = {arXiv (Cornell University)}\n}\n",
+"row": [
+"ioffe2015bn",
+"VERIFIED",
+"OpenAlex",
+"https://doi.org/10.48550/arxiv.1502.03167",
+"Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+"arXiv (Cornell University) 2015",
+"1.00"
+]
+},
+"jetley2018learn": {
+"bib": "@article{jetley2018learn,\n  author = {Saumya Jetley and Nicholas A. Lord and Namhoon Lee and Philip H. S. Torr},\n  title = {{Learn To Pay Attention}},\n  year = {2018},\n  doi = {10.48550/arxiv.1804.02391},\n  journal = {arXiv (Cornell University)}\n}\n",
+"row": [
+"jetley2018learn",
+"VERIFIED",
+"OpenAlex",
+"https://doi.org/10.48550/arxiv.1804.02391",
+"Learn To Pay Attention",
+"arXiv (Cornell University) 2018",
+"1.00"
+]
+}
+}

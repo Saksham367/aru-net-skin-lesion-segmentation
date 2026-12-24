@@ -1,0 +1,17 @@
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccccccc@{}}
+\toprule
+Model & clean & blur 1 & blur 2 & JPEG 30 & JPEG 10 & dark 0.7 & bright 1.3 & 112 px \\
+\midrule
+A U-Net & 0.892 & 0.890 & 0.887 & 0.890 & 0.873 & 0.866 & 0.868 & 0.891 \\
+B Res. U-Net & 0.893 & 0.890 & 0.887 & 0.890 & 0.874 & 0.858 & 0.871 & 0.892 \\
+C Att. U-Net & 0.895 & 0.892 & 0.890 & 0.892 & 0.875 & 0.864 & 0.880 & 0.893 \\
+D ARU-Net & 0.892 & 0.889 & 0.886 & 0.889 & 0.872 & 0.852 & 0.872 & 0.891 \\
+E ARU-Net+RD & 0.893 & 0.890 & 0.888 & 0.890 & 0.873 & 0.851 & 0.870 & 0.891 \\
+F E+Focal-Dice & 0.893 & 0.890 & 0.887 & 0.889 & 0.873 & 0.851 & 0.869 & 0.891 \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize Mean Dice on the official test set (seed-averaged) with perturbations applied to the test images at inference.\par}

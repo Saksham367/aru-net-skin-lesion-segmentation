@@ -1,0 +1,96 @@
+\relax 
+\bibstyle{sn-vancouver-num}
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{fredriksson1978pasi,hanifin2001easi,griffiths2021psoriasis,langan2020ad}
+\citation{ronneberger2015unet}
+\citation{mirikharaji2023survey,yuan2017jaccard}
+\Newlabel{1}{1}
+\citation{he2016resnet,zhang2018resunet,alom2019r2unet}
+\citation{oktay2018attention}
+\citation{milletari2016vnet,lin2017focal}
+\citation{isensee2021nnunet}
+\citation{maierhein2024metrics,taha2015metrics}
+\citation{gutman2016isic}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{2}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{2}{Introduction}{section.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Materials and methods}{2}{section.2}\protected@file@percent }
+\newlabel{sec:methods}{{2}{2}{Materials and methods}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Data}{2}{subsection.2.1}\protected@file@percent }
+\citation{he2016resnet,zhang2018resunet}
+\citation{oktay2018attention}
+\citation{loshchilov2019adamw}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces The ablation ladder. All models share the encoder--decoder topology, widths and training recipe.}}{3}{table.1}\protected@file@percent }
+\newlabel{tab:configs}{{1}{3}{The ablation ladder. All models share the encoder--decoder topology, widths and training recipe}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Architectures}{3}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Training}{3}{subsection.2.3}\protected@file@percent }
+\citation{milletari2016vnet}
+\citation{lin2017focal}
+\citation{paszke2019pytorch}
+\citation{taha2015metrics,maierhein2024metrics}
+\citation{efron1979bootstrap}
+\citation{wilcoxon1945}
+\citation{holm1979}
+\citation{hendrycks2019robustness}
+\citation{vanderwalt2014skimage}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Evaluation}{4}{subsection.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Results}{4}{section.3}\protected@file@percent }
+\newlabel{sec:results}{{3}{4}{Results}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Training}{4}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Overall performance}{4}{subsection.3.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Test-set performance and cost of the six models.}}{5}{table.2}\protected@file@percent }
+\newlabel{tab:metrics}{{2}{5}{Test-set performance and cost of the six models}{table.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Dice, IoU and HD95 on the official ISIC 2016 test set (379 images): mean of the seed-averaged per-image values with 95\% image-bootstrap intervals. A, U-Net; B, residual U-Net; C, attention U-Net; D, ARU-Net; E, ARU-Net with residual decoder; F, model E with Focal-Dice loss.}}{5}{figure.1}\protected@file@percent }
+\newlabel{fig:metrics}{{1}{5}{Dice, IoU and HD95 on the official ISIC 2016 test set (379 images): mean of the seed-averaged per-image values with 95\% image-bootstrap intervals. A, U-Net; B, residual U-Net; C, attention U-Net; D, ARU-Net; E, ARU-Net with residual decoder; F, model E with Focal-Dice loss}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Contrasts}{5}{subsection.3.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Pre-specified paired contrasts.}}{6}{table.3}\protected@file@percent }
+\newlabel{tab:contrasts}{{3}{6}{Pre-specified paired contrasts}{table.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Robustness, lesion size and contrast}{6}{subsection.3.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Mean Dice by tertile of lesion area fraction and of lesion--skin lightness contrast (126--127 test images per tertile), and under test-time perturbations (Gaussian blur radius 1 and 2; JPEG quality 30 and 10; brightness $\times 0.7$ and $\times 1.3$; bicubic down- and up-sampling through $112\times 112$).}}{7}{figure.2}\protected@file@percent }
+\newlabel{fig:subgroups}{{2}{7}{Mean Dice by tertile of lesion area fraction and of lesion--skin lightness contrast (126--127 test images per tertile), and under test-time perturbations (Gaussian blur radius 1 and 2; JPEG quality 30 and 10; brightness $\times 0.7$ and $\times 1.3$; bicubic down- and up-sampling through $112\times 112$)}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Failures}{7}{subsection.3.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}Cost}{7}{subsection.3.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Discussion}{7}{section.4}\protected@file@percent }
+\newlabel{sec:discussion}{{4}{7}{Discussion}{section.4}{}}
+\citation{isensee2021nnunet}
+\citation{varoquaux2022failures}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Best, median and worst test images for U-Net (by two-seed mean Dice), with the ground truth (white) and the seed-0 predictions (orange) of U-Net and of the model with the highest mean Dice, attention U-Net. The Dice values below the panels are for the seed-0 predictions shown.}}{8}{figure.3}\protected@file@percent }
+\newlabel{fig:examples}{{3}{8}{Best, median and worst test images for U-Net (by two-seed mean Dice), with the ground truth (white) and the seed-0 predictions (orange) of U-Net and of the model with the highest mean Dice, attention U-Net. The Dice values below the panels are for the seed-0 predictions shown}{figure.3}{}}
+\citation{yuan2017jaccard}
+\citation{gutman2016isic,bevcevic2024skincolor}
+\citation{codella2018isic}
+\citation{dash2019psorseg}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Limitations}{9}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Conclusion}{9}{section.5}\protected@file@percent }
+\newlabel{sec:conclusion}{{5}{9}{Conclusion}{section.5}{}}
+\bibdata{references}
+\bibcite{fredriksson1978pasi}{{1}{1978}{{Fredriksson and Pettersson}}{{}}}
+\bibcite{hanifin2001easi}{{2}{2001}{{Hanifin et~al.}}{{}}}
+\bibcite{griffiths2021psoriasis}{{3}{2021}{{Griffiths et~al.}}{{}}}
+\bibcite{langan2020ad}{{4}{2020}{{Langan et~al.}}{{}}}
+\bibcite{ronneberger2015unet}{{5}{2015}{{Ronneberger et~al.}}{{}}}
+\bibcite{mirikharaji2023survey}{{6}{2023}{{Mirikharaji et~al.}}{{}}}
+\bibcite{yuan2017jaccard}{{7}{2017}{{Yuan et~al.}}{{}}}
+\bibcite{he2016resnet}{{8}{2016}{{He et~al.}}{{}}}
+\bibcite{zhang2018resunet}{{9}{2018}{{Zhang et~al.}}{{}}}
+\bibcite{alom2019r2unet}{{10}{2019}{{Alom et~al.}}{{}}}
+\bibcite{oktay2018attention}{{11}{2018}{{Oktay et~al.}}{{}}}
+\bibcite{milletari2016vnet}{{12}{2016}{{Milletari et~al.}}{{}}}
+\bibcite{lin2017focal}{{13}{2017}{{Lin et~al.}}{{}}}
+\bibcite{isensee2021nnunet}{{14}{2020}{{Isensee et~al.}}{{}}}
+\bibcite{maierhein2024metrics}{{15}{2024}{{Maier-Hein et~al.}}{{}}}
+\bibcite{taha2015metrics}{{16}{2015}{{Taha and Hanbury}}{{}}}
+\bibcite{gutman2016isic}{{17}{2016}{{Gutman et~al.}}{{}}}
+\bibcite{loshchilov2019adamw}{{18}{2019}{{Loshchilov and Hutter}}{{}}}
+\bibcite{paszke2019pytorch}{{19}{2019}{{Paszke et~al.}}{{}}}
+\bibcite{efron1979bootstrap}{{20}{1979}{{Efron}}{{}}}
+\bibcite{wilcoxon1945}{{21}{1945}{{Wilcoxon}}{{}}}
+\bibcite{holm1979}{{22}{1979}{{Holm}}{{}}}
+\bibcite{hendrycks2019robustness}{{23}{2019}{{Hendrycks and Dietterich}}{{}}}
+\bibcite{vanderwalt2014skimage}{{24}{2014}{{{van der Walt} et~al.}}{{}}}
+\bibcite{varoquaux2022failures}{{25}{2022}{{Varoquaux and Cheplygina}}{{}}}
+\bibcite{bevcevic2024skincolor}{{26}{2024}{{Benčević et~al.}}{{}}}
+\bibcite{codella2018isic}{{27}{2018}{{Codella et~al.}}{{}}}
+\bibcite{dash2019psorseg}{{28}{2019}{{Dash et~al.}}{{}}}
+\gdef \@abspage@last{12}

@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\title{Supplementary Material\\[4pt]\large Which components of an attention residual U-Net matter for skin-lesion segmentation? A controlled ablation on ISIC 2016 with boundary metrics, robustness and lesion-size analysis}
+\author{[Authors]}
+\date{}
+
+\begin{document}
+\maketitle
+
+All values were generated from the raw per-run outputs by the released code (\texttt{10\_CODE/}). Models: A, U-Net; B, residual U-Net; C, attention U-Net; D, ARU-Net (residual encoder and attention gates); E, model D with a residual decoder; F, model E trained with a Focal-Dice loss.
+
+\section*{S1. Leakage audit and duplicate test images}
+
+All 1,279 images were compared with a 256-bit difference hash (Hamming distance $\le 10$), and candidate pairs were confirmed by pixel correlation. Two near-duplicate pairs within the training set were kept on the same side of the training/validation split. Three test images duplicate training images:
+\begin{itemize}
+\item ISIC\_0000279 (training ISIC\_0000280);
+\item ISIC\_0001484 (training ISIC\_0001184);
+\item ISIC\_0001685 (training ISIC\_0001385).
+\end{itemize}
+The pairs are listed in \texttt{DATA/audit.json}.
+
+\begin{table}[H]
+\caption{Test-set performance without the three duplicated test images.}
+\input{tables/tableS1_nodup.tex}
+\end{table}
+
+\section*{S2. Robustness}
+\begin{table}[H]
+\caption{Mean Dice under test-time acquisition perturbations: Gaussian blur radius 1 and 2; JPEG quality 30 and 10; brightness $\times0.7$ and $\times1.3$; bicubic down- and up-sampling through $112\times112$ pixels.}
+\input{tables/tableS2_robust.tex}
+\end{table}
+
+\section*{S3. Lesion size and contrast}
+\begin{table}[H]
+\caption{Dice and HD95 (pixels) by tertile of lesion area fraction and of lesion--skin lightness contrast.}
+\input{tables/tableS3_subgroup.tex}
+\end{table}
+
+\section*{S4. Thresholds}
+\begin{table}[H]
+\caption{Validation-selected binarisation thresholds and validation Dice per run.}
+\input{tables/tableS4_thresh.tex}
+\end{table}
+
+\section*{S5. Further metrics}
+\begin{table}[H]
+\caption{Precision, recall, specificity and average symmetric surface distance (ASSD).}
+\input{tables/tableS5_other.tex}
+\end{table}
+
+\section*{S6. Training curves and failures}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/figS1_training.pdf}
+\caption{Validation Dice per epoch for both seeds of each model.}
+\end{figure}
+
+The following seven test images had a Dice below 0.5 with all six models: ISIC\_0001242, ISIC\_0003056, ISIC\_0003559, ISIC\_0003728, ISIC\_0008992, ISIC\_0009872 and ISIC\_0011338. Per-image metrics for every model and seed are in \texttt{DATA/per\_image.csv.gz}.
+
+\end{document}

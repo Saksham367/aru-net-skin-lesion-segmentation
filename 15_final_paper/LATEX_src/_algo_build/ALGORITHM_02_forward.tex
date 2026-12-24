@@ -1,0 +1,28 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=17cm,paperheight=40cm,margin=0.4cm]{geometry}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\pagestyle{empty}
+\begin{document}
+% Implemented in 10_CODE/experiments/models.py (classes Plain, Residual, Gate, UNetFamily)
+\begin{algorithm}[H]
+
+\begin{algorithmic}[1]
+\Require image $x$; encoder block type $E$ and decoder block type $D_c$ (plain or residual); flag \textsc{attn}
+\State $h_1\gets E_1(x)$; \quad $h_i\gets E_i(\mathrm{MaxPool}(h_{i-1}))$ for $i=2,\dots,5$ \Comment{32, 64, 128, 256, 512 channels}
+\State $u\gets h_5$
+\For{$i=4,3,2,1$}
+  \State $s\gets h_i$
+  \If{\textsc{attn}}
+    \State $\alpha\gets\sigma\big(\psi(\mathrm{ReLU}(W_x s+\mathrm{Up}(W_g u)))\big)$ \Comment{one coefficient per pixel}
+    \State $s\gets\alpha\odot s$
+  \EndIf
+  \State $u\gets D_{c,i}\big([\,s;\ \mathrm{ConvT}_i(u)\,]\big)$
+\EndFor
+\State \Return logit map $\mathrm{Conv}_{1\times1}(u)$
+\end{algorithmic}
+\end{algorithm}
+
+\end{document}

@@ -1,0 +1,169 @@
+[
+{
+"key": "ronneberger2015unet",
+"q": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+"year": 2015,
+"doi": "10.1007/978-3-319-24574-4_28"
+},
+{
+"key": "oktay2018attention",
+"q": "Attention U-Net: Learning Where to Look for the Pancreas",
+"year": 2018,
+"venue": "Medical Imaging with Deep Learning (MIDL)"
+},
+{
+"key": "zhang2018resunet",
+"q": "Road Extraction by Deep Residual U-Net",
+"year": 2018,
+"doi": "10.1109/LGRS.2018.2802944"
+},
+{
+"key": "he2016resnet",
+"q": "Deep Residual Learning for Image Recognition",
+"year": 2016,
+"doi": "10.1109/CVPR.2016.90"
+},
+{
+"key": "alom2019r2unet",
+"q": "Recurrent residual U-Net for medical image segmentation",
+"year": 2019,
+"doi": "10.1117/1.JMI.6.1.014006"
+},
+{
+"key": "gutman2016isic",
+"q": "Skin Lesion Analysis toward Melanoma Detection: A Challenge at the International Symposium on Biomedical Imaging (ISBI) 2016, hosted by the International Skin Imaging Collaboration (ISIC)",
+"year": 2016,
+"venue": "arXiv preprint arXiv:1605.01397"
+},
+{
+"key": "codella2018isic",
+"q": "Skin lesion analysis toward melanoma detection: A challenge at the 2017 International symposium on biomedical imaging (ISBI), hosted by the international skin imaging collaboration (ISIC)",
+"year": 2018,
+"doi": "10.1109/ISBI.2018.8363547"
+},
+{
+"key": "milletari2016vnet",
+"q": "V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation",
+"year": 2016,
+"doi": "10.1109/3DV.2016.79"
+},
+{
+"key": "lin2017focal",
+"q": "Focal Loss for Dense Object Detection",
+"year": 2017,
+"doi": "10.1109/ICCV.2017.324"
+},
+{
+"key": "maierhein2024metrics",
+"q": "Metrics reloaded: recommendations for image analysis validation",
+"year": 2024,
+"doi": "10.1038/s41592-023-02151-z"
+},
+{
+"key": "taha2015metrics",
+"q": "Metrics for evaluating 3D medical image segmentation: analysis, selection, and tool",
+"year": 2015,
+"doi": "10.1186/s12880-015-0068-x"
+},
+{
+"key": "isensee2021nnunet",
+"q": "nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation",
+"year": 2021,
+"doi": "10.1038/s41592-020-01008-z"
+},
+{
+"key": "mirikharaji2023survey",
+"q": "A survey on deep learning for skin lesion segmentation",
+"year": 2023,
+"doi": "10.1016/j.media.2023.102863"
+},
+{
+"key": "yuan2017jaccard",
+"q": "Automatic Skin Lesion Segmentation Using Deep Fully Convolutional Networks With Jaccard Distance",
+"year": 2017,
+"doi": "10.1109/TMI.2017.2695227"
+},
+{
+"key": "bevcevic2024skincolor",
+"q": "Understanding skin color bias in deep learning-based skin lesion segmentation",
+"year": 2024,
+"doi": "10.1016/j.cmpb.2024.108044"
+},
+{
+"key": "varoquaux2022failures",
+"q": "Machine learning for medical imaging: methodological failures and recommendations for the future",
+"year": 2022,
+"doi": "10.1038/s41746-022-00592-y"
+},
+{
+"key": "hendrycks2019robustness",
+"q": "Benchmarking Neural Network Robustness to Common Corruptions and Perturbations",
+"year": 2019,
+"venue": "International Conference on Learning Representations (ICLR)"
+},
+{
+"key": "loshchilov2019adamw",
+"q": "Decoupled Weight Decay Regularization",
+"year": 2019,
+"venue": "International Conference on Learning Representations (ICLR)"
+},
+{
+"key": "wilcoxon1945",
+"q": "Individual Comparisons by Ranking Methods",
+"year": 1945,
+"doi": "10.2307/3001968"
+},
+{
+"key": "holm1979",
+"q": "A Simple Sequentially Rejective Multiple Test Procedure",
+"year": 1979
+},
+{
+"key": "efron1979bootstrap",
+"q": "Bootstrap Methods: Another Look at the Jackknife",
+"year": 1979,
+"doi": "10.1214/aos/1176344552"
+},
+{
+"key": "paszke2019pytorch",
+"q": "PyTorch: An Imperative Style, High-Performance Deep Learning Library",
+"year": 2019,
+"venue": "Advances in Neural Information Processing Systems (NeurIPS)"
+},
+{
+"key": "vanderwalt2014skimage",
+"q": "scikit-image: image processing in Python",
+"year": 2014,
+"doi": "10.7717/peerj.453"
+},
+{
+"key": "dash2019psorseg",
+"q": "PsLSNet: Automated psoriasis skin lesion segmentation using modified U-Net-based fully convolutional network",
+"year": 2019,
+"doi": "10.1016/j.bspc.2019.04.002"
+},
+{
+"key": "fredriksson1978pasi",
+"q": "Severe psoriasis--oral therapy with a new retinoid",
+"year": 1978,
+"doi": "10.1159/000250839"
+},
+{
+"key": "griffiths2021psoriasis",
+"q": "Psoriasis",
+"year": 2021,
+"doi": "10.1016/S0140-6736(20)32549-6"
+},
+{
+"key": "langan2020ad",
+"q": "Atopic dermatitis",
+"year": 2020,
+"doi": "10.1016/S0140-6736(20)31286-1"
+},
+{
+"key": "hanifin2001easi",
+"q": "The eczema area and severity index (EASI): assessment of reliability in atopic dermatitis",
+"year": 2001,
+"doi": "10.1034/j.1600-0625.2001.100102.x"
+}
+]
